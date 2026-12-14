@@ -8,10 +8,10 @@
 
 | 模块 | 说明 |
 | --- | --- |
-| 穴位查询 | 110 个常用穴（十四经 + 经外奇穴），含标准定位、简便取穴、主治、按摩手法、禁忌 |
-| 体表图谱 | 全身穴位古图（正/背面切换）、真人穴位模型照片对照，点图放大看穴名 |
+| 穴位查询 | 110 个常用穴（十四经 + 经外奇穴），含标准定位、简便取穴、主治、按摩手法、禁忌；每个经穴详情附所属经络的**真人取穴彩图**（点开穴位即可见，可放大） |
+| 体表图谱 | 默认展示**彩色真人经络取穴图**（十四经可下拉切换），并保留黑白全身图（正/背面切换）与真人模型对照 |
 | 写实彩图 | 12 张真实场景彩色照片，分「彩色经络示意 / 针灸治疗实景 / 艾灸与器具」三组 |
-| 经络循行 | 十二经脉 + 任督二脉，白话循行路线、主治概要，每经配古代循行图 |
+| 经络循行 | 十二经脉 + 任督二脉，白话循行路线、主治概要，每经配**彩色真人取穴图**并附古代循行图对照 |
 | 症状速查 | 31 组常见不适（头痛、失眠、落枕、腰痛、胃胀、便秘、痛经等）配穴组合 |
 | 取穴与手法 | 手指同身寸图解、骨度分寸表、8 种按摩手法、安全须知 |
 | 收藏 | 本地存储，不用登录 |
@@ -34,7 +34,9 @@
 
 ## 图片来源与授权
 
-页面中的经络图、穴位图均来自 Wikimedia Commons 的 Wellcome Collection 藏品（CC BY 4.0），明代针灸铜人照片为 Gary Todd 拍摄的 CC0 图片。新增的 12 张写实彩色照片同样来自 Wikimedia Commons，采用 CC BY、CC BY-SA、CC0 或公有领域许可，已做 WebP 压缩处理。机器可读的完整署名清单见 `assets/credits.json`，网页每张卡片下方也标注了作者、许可与原图链接。古籍图完整清单如下：
+页面中的经络图、穴位图均来自 Wikimedia Commons 的 Wellcome Collection 藏品（CC BY 4.0），明代针灸铜人照片为 Gary Todd 拍摄的 CC0 图片。新增的 12 张写实彩色照片同样来自 Wikimedia Commons，采用 CC BY、CC BY-SA、CC0 或公有领域许可，已做 WebP 压缩处理。机器可读的完整署名清单见 `assets/credits.json`，网页每张卡片下方也标注了作者、许可与原图链接。
+
+另有一组 **14 张彩色真人经络取穴图**（`assets/merg-*.webp`，按十四经命名；另有 `face-color.webp` 面部彩图）来自用户提供的中医经络彩图资料（原载于网络科普文章），仅用于个人学习整理，已压缩为 WebP。这些彩图用于穴位详情、经络循行与体表图谱，图中沿经络标注穴名，供建立直观印象，精确定位仍以文字描述为准。古籍图完整清单如下：
 
 | `assets/mer-lu.webp` | CC BY 4.0 | Wellcome Collection | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_lung_channel_of_hand_taiyin,_Chinese_Wellcome_L0037830.jpg) |
 | `assets/mer-li.webp` | CC BY 4.0 | Wellcome Collection | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_large_intestine_channel_of_hand_yangming_Wellcome_L0037489.jpg) |

@@ -183,6 +183,13 @@ th{color:var(--jade);font-weight:600;width:48%;background:rgba(47,107,95,.04)}
 .dsec.warn h4{color:var(--cinnabar)}
 .dsec.warn p{color:#7d443b;background:var(--cinnabar-soft);padding:10px 12px;border-radius:8px}
 .dsec.act p{background:var(--jade-soft);padding:10px 12px;border-radius:8px;color:#2a5b52}
+/* 穴位详情里的真人取穴彩图 */
+.acupic{margin:0 0 4px}
+.acupic img{display:block;width:100%;max-height:360px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+.acupic .cap{font-size:11.5px;color:var(--ink3);margin:6px 0 0;line-height:1.6}
+.acupic .cap a{color:var(--jade)}
+/* 经络循行彩色图 */
+.mer-chart.color{background:#fff;object-fit:contain;width:min(100%,420px)}
 .drel{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .dfav{width:100%;margin-top:18px;border:1px solid var(--jade);background:var(--jade);color:#fff;border-radius:10px;padding:11px;font-weight:600}
 .dfav.on{background:var(--cinnabar);border-color:var(--cinnabar)}
@@ -252,21 +259,25 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
 
     <section id="view-body" hidden>
       <div class="panel">
-        <h2>体表穴位图 · 正面对照</h2>
-        <p class="lead">采用 Wellcome Collection 收藏的全身穴位图（正面图 / 背面图）。点击图片可放大查看穴位标注；精确定位仍以文字描述中的骨性标志和同身寸为准。</p>
+        <h2>体表穴位图 · 真人彩图对照</h2>
+        <p class="lead">默认展示彩色真人经络取穴图，可切换十四经彩图；也可查看 Wellcome Collection 的黑白全身穴位图（正面 / 背面）。点击图片可放大；精确定位仍以文字描述中的骨性标志和同身寸为准。</p>
         <div class="bodylayout">
           <div class="mapside">
             <div class="viewtoggle" id="bodyToggle">
-              <button class="active" data-view="front" type="button">正面图</button>
+              <button class="active" data-view="color" type="button">彩色真人图</button>
+              <button data-view="front" type="button">正面图</button>
               <button data-view="back" type="button">背面图</button>
             </div>
-            <img id="bodyImg" class="img-hero" src="assets/body-front.webp" alt="正面穴位图">
-            <p class="img-cap">点击图片放大 · 图中穴位为传统标注，位置存在个体差异</p>
+            <div id="colorSelWrap" style="width:100%;margin-bottom:10px">
+              <select id="bodyColorSel" style="width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper2);color:var(--ink)"></select>
+            </div>
+            <img id="bodyImg" class="img-hero" src="assets/merg-lu.webp" alt="彩色真人经络取穴图">
+            <p class="img-cap" id="bodyImgCap">点击图片放大 · 彩色真人经络图，沿经标注穴名</p>
           </div>
           <div>
             <div class="gcard" style="margin-bottom:14px">
-              <h3>真人 / 模型对照</h3>
-              <p>下面三张是真实人体穴位模型与针灸铜人的照片，帮助把平面图上的穴位对应到立体的人体。点击放大。</p>
+              <h3>彩色真人 / 模型对照</h3>
+              <p>彩色经络真人图、彩色针灸铜人、人体穴位模型与真实诊疗照片，帮助把平面图上的穴位对应到人体。点击放大。</p>
               <div class="atlas-grid mini" id="bodyRefs"></div>
             </div>
             <div class="gcard" style="margin-top:14px">
@@ -711,7 +722,7 @@ const BACK=[
 ];
 
 /* ============ 状态与渲染 ============ */
-const state={tab:'points',q:'',mer:'ALL',area:'ALL',fav:false,body:'front',symCat:'ALL'};
+const state={tab:'points',q:'',mer:'ALL',area:'ALL',fav:false,body:'color',bodyColor:'LU',symCat:'ALL'};
 let favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem('jlmx_favs')||'[]'));}catch(e){}
 function saveFavs(){try{localStorage.setItem('jlmx_favs',JSON.stringify([...favs]));}catch(e){}}
@@ -769,15 +780,41 @@ function atlasCard(k){
   </figure>`;
 }
 function renderBody(){
-  const front=state.body==='front';
   const img=$('#bodyImg');
-  img.src='assets/body-'+(front?'front':'back')+'.webp';
-  img.alt=front?'正面穴位图':'背面穴位图';
-  img.dataset.zoom=img.src;
-  img.dataset.title=(front?'正面':'背面')+'穴位图 · Wellcome Collection';
-  img.dataset.file='wholebody';
+  const isColor=state.body==='color';
+  const sel=$('#bodyColorSel');
+  // 彩色经络下拉（仅在彩色模式显示）
+  $('#colorSelWrap').style.display=isColor?'block':'none';
+  if(isColor){
+    const cur=state.bodyColor||'LU';
+    sel.innerHTML=MERIDIANS.filter(m=>m.id!=='EX').map(m=>`<option value="${m.id}"${m.id===cur?' selected':''}>${m.name} · 真人彩图</option>`).join('');
+    const m=MERIDIANS.find(x=>x.id===cur)||MERIDIANS[0];
+    img.src=`assets/merg-${m.id}.webp`;
+    img.alt=m.name+'真人彩色经络取穴图';
+    img.dataset.zoom=img.src;
+    img.dataset.title=m.name+' · 真人彩色取穴图';
+    delete img.dataset.file;
+    $('#bodyImgCap').textContent=`${m.name}真人彩图 · 沿经络标注穴名，点击放大`;
+  }else{
+    const front=state.body==='front';
+    img.src='assets/body-'+(front?'front':'back')+'.webp';
+    img.alt=front?'正面穴位图':'背面穴位图';
+    img.dataset.zoom=img.src;
+    img.dataset.title=(front?'正面':'背面')+'穴位图 · Wellcome Collection';
+    img.dataset.file='wholebody';
+    $('#bodyImgCap').textContent='点击图片放大 · 黑白穴位图为传统标注，位置存在个体差异';
+  }
   document.querySelectorAll('#bodyToggle button').forEach(b=>b.classList.toggle('active',b.dataset.view===state.body));
-  $('#bodyRefs').innerHTML=BODY_REFS.map(atlasCard).join('');
+  // 彩色对照卡片（真人经络彩图、铜人彩图）+ 黑白模型对照
+  const colorRefs=[
+    {k:'merg-lu',t:'彩色经络真人图',d:'真人彩绘经络与穴名标注。',lic:'用户提供彩图资料',by:'中医经络彩图',src:''},
+    {k:'statue',t:'明代针灸铜人',d:'CC0 · Gary Todd',lic:'CC0',by:'Gary Todd',src:srcLink('statue')}
+  ];
+  $('#bodyRefs').innerHTML=colorRefs.map(a=>`
+    <figure class="atlas-card" data-zoom="assets/${a.k}.webp" data-title="${a.t}" ${a.src?`data-file="statue"`:''}>
+      <img src="assets/${a.k}.webp" alt="${a.t}" loading="lazy">
+      <figcaption><b>${a.t}</b><span class="adesc">${a.d}</span></figcaption>
+    </figure>`).join('')+BODY_REFS.filter(k=>k!=='statue').map(atlasCard).join('');
   $('#pointIndex').innerHTML=POINTS.map(p=>`<button class="pill click" data-open="${p.c}" type="button">${p.n}</button>`).join('');
 }
 function renderAtlas(){$('#atlasGrid').innerHTML=ATLAS.map(a=>atlasCard(a.k)).join('');}
@@ -817,8 +854,11 @@ function renderMeridians(){
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
       </div>
       <div class="mer-body">
-        ${m.id!=='EX'?`<div class="lbl">经络循行古图</div>
-        <img class="mer-chart" src="assets/mer-${m.id}.webp" alt="${m.name}循行图" data-zoom="assets/mer-${m.id}.webp" data-title="${m.name} · 经络循行古图" data-file="mer-${m.id}" loading="lazy">
+        ${m.id!=='EX'?`<div class="lbl">真人彩色取穴图（标注穴位与循行）</div>
+        <img class="mer-chart color" src="assets/merg-${m.id}.webp" alt="${m.name}真人彩色取穴图" data-zoom="assets/merg-${m.id}.webp" data-title="${m.name} · 真人彩色取穴图" loading="lazy">
+        <p class="srcnote">彩色真人经络图 · 点击放大（来源：用户提供的中医经络彩图资料）</p>
+        <div class="lbl" style="margin-top:14px">经络循行古图（对照）</div>
+        <img class="mer-chart" src="assets/mer-${m.id}.webp" alt="${m.name}循行古图" data-zoom="assets/mer-${m.id}.webp" data-title="${m.name} · 经络循行古图" data-file="mer-${m.id}" loading="lazy">
         <p class="srcnote">Wellcome Collection · CC BY 4.0 · <a href="${srcLink('mer-'+m.id)}" target="_blank" rel="noopener">原图</a>（点击图片放大）</p>`:''}
         <div class="lbl">循行路线（白话）</div><p>${m.flow}</p>
         <div class="lbl">主治概要</div><p>${m.treat}</p>
@@ -842,6 +882,16 @@ function renderSymptoms(){
 function openPoint(id){
   const p=pointById[id]; if(!p)return;
   const related=SYMPTOMS.filter(s=>s.pts.includes(id)).slice(0,8);
+  // 真人取穴彩图：经穴用所属经络彩色真人图；经外奇穴用手部/面部彩图对照
+  let pic='';
+  if(p.m!=='EX'){
+    const g=MNAME[p.m];
+    pic=`<div class="dsec"><h4>真人取穴彩图</h4>
+      <figure class="acupic" data-zoom="assets/merg-${p.m}.webp" data-title="${g} · 真人取穴彩图（标注「${p.n}」）">
+        <img src="assets/merg-${p.m}.webp" alt="${g}真人穴位图，标注${p.n}" loading="lazy">
+        <figcaption class="cap">${g}真人彩图，图中沿经络标注了穴名（本穴「${p.n}」标于图上）。点击图片放大查看。</figcaption>
+      </figure></div>`;
+  }
   $('#drawerContent').innerHTML=`
     <span class="dpy">${p.py.toUpperCase()} · ${p.c}</span>
     <h2>${p.n}</h2>
@@ -849,6 +899,7 @@ function openPoint(id){
       <span class="badge">${MNAME[p.m]}</span><span class="badge ghost">${p.a}</span>
       ${p.w?'<span class="badge warn">有使用禁忌</span>':''}
     </div>
+    ${pic}
     <div class="dsec"><h4>标准定位</h4><p>${p.l}</p></div>
     ${p.q?`<div class="dsec"><h4>简便取穴</h4><p>${p.q}</p></div>`:''}
     <div class="dsec"><h4>主治与功效</h4><p>${p.e}</p></div>
@@ -925,6 +976,7 @@ $('#merList').addEventListener('click',e=>{
 });
 $('#symGrid').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPoint(b.dataset.open);});
 $('#bodyToggle').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){state.body=b.dataset.view;renderBody();}});
+$('#bodyColorSel').addEventListener('change',e=>{state.bodyColor=e.target.value;renderBody();});
 $('#pointIndex').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPoint(b.dataset.open);});
 document.addEventListener('click',e=>{
   if(e.target.closest('a'))return;
