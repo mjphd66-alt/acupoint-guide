@@ -146,6 +146,13 @@ th{color:var(--jade);font-weight:600;width:48%;background:rgba(47,107,95,.04)}
 .atlas-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(47,107,95,.13)}
 .atlas-card img{display:block;width:100%;height:230px;object-fit:contain;background:#f4efe4;padding:6px}
 .atlas-grid.mini .atlas-card img{height:118px}
+/* photo atlas (real color photos) */
+.photo-group{margin:4px 0 26px}
+.photo-group>h3{font-family:var(--serif);font-size:18px;color:var(--jade);margin:0 0 4px;letter-spacing:1px}
+.photo-group>p.lead{margin:0 0 12px}
+.photo-card img{object-fit:cover;height:190px;padding:0;background:#e9e3d6}
+.photo-card figcaption b{font-size:14px}
+.photo-badge{display:inline-block;font-size:10.5px;letter-spacing:.5px;color:var(--cinnabar);border:1px solid #d9a79d;background:var(--cinnabar-soft);border-radius:999px;padding:1px 8px;margin-bottom:4px}
 .atlas-grid.mini .adesc{display:none}
 .atlas-grid.mini .atlas-card figcaption{padding:7px 9px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atlas-grid.mini .atlas-card figcaption b{font-size:12px;letter-spacing:0}
@@ -227,6 +234,7 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
       <button class="tab" data-tab="body" type="button">体表图谱</button>
       <button class="tab" data-tab="meridians" type="button">经络循行</button>
       <button class="tab" data-tab="atlas" type="button">穴位图谱</button>
+      <button class="tab" data-tab="photo" type="button">写实彩图</button>
       <button class="tab" data-tab="symptoms" type="button">症状速查</button>
       <button class="tab" data-tab="guide" type="button">取穴与手法</button>
     </nav>
@@ -294,6 +302,19 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
         <h2>图片来源与授权</h2>
         <p class="lead">大部分图片为 Wellcome Collection 藏品，经 Wikimedia Commons 以 CC BY 4.0 发布；明代针灸铜人照片由 Gary Todd 拍摄，为 CC0。图片仅作学习参考，不作为定位的唯一依据。</p>
         <p style="font-size:12.5px;color:var(--ink2)">每张图谱卡片下方均有「原图」链接，可跳转到 Wikimedia Commons 文件页查看完整署名、来源与许可条款。</p>
+      </div>
+    </section>
+
+    <section id="view-photo" hidden>
+      <div class="panel">
+        <h2>写实彩色图鉴</h2>
+        <p class="lead">与上面的古代线稿图谱不同，这里收录的是真实场景下的彩色照片：真人穴位定位、针灸与耳穴治疗现场、艾灸器具与彩色经络示意。点击任意图片可放大细看，并查看原图与授权信息。</p>
+        <p style="font-size:12.5px;color:var(--cinnabar);margin:8px 0 0">提示：照片用于建立直观印象，穴位精确定位仍以文字描述的骨性标志与同身寸为准；针灸、放血等操作请勿自行模仿。</p>
+      </div>
+      <div id="photoGroups"></div>
+      <div class="panel" style="margin-top:16px">
+        <h2>图片来源与授权</h2>
+        <p class="lead">本页彩色照片均来自 Wikimedia Commons，采用 CC BY、CC BY-SA、CC0 或公有领域（Public domain）许可，已做 WebP 压缩。每张卡片下方标注作者与许可，并提供原图链接。</p>
       </div>
     </section>
 
@@ -617,7 +638,19 @@ const IMG_FILES={
 'headback':'Acupuncture chart of back of head, 17th C. Chinese woodblock Wellcome L0034708.jpg',
 'headside':'Channels and acupoints of side of head, neck and shoulder Wellcome L0037862.jpg',
 'torsoside':'Channels and points of the side of the torso, general chart Wellcome L0037864.jpg',
-'threeyin':'Three hand yin channels and their acupoints, general chart Wellcome L0037865.jpg'
+'threeyin':'Three hand yin channels and their acupoints, general chart Wellcome L0037865.jpg',
+'photo-hegu':'Acupuncture point Hegu (LI 4).jpg',
+'photo-hand-needle':'Acupuncture (812874290).jpg',
+'photo-foot-needle':'Acupuncture Needles in a Foot - Joy Walraven.jpg',
+'photo-ear':'Auriculotherapie.jpg',
+'photo-face':'Cosmetic Acupuncture Treatment session.JPG',
+'photo-session':'Acupuncture in the hospital room in Qingdao in July 1983.jpg',
+'photo-scalp':'Acupuncture U.S. Army Afghanistan.jpg',
+'photo-moxa-session':'Accupuncture and moxing.jpg',
+'photo-moxa-floss':'Moxa-samples-from-Japan.jpg',
+'photo-moxa-stick':'Moxibustion.jpg',
+'photo-moxa-cup':'雷火灸.jpg',
+'photo-meridian-color':'Acupuncture.jpg'
 };
 function srcLink(k){return 'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent((IMG_FILES[k]||'').replace(/ /g,'_'));}
 const ATLAS=[
@@ -635,6 +668,27 @@ const ATLAS=[
 {k:'threeyin',t:'手三阴经穴位',d:'肺经、心经、心包经总图。'}
 ];
 const BODY_REFS=['figure','woodmodel','statue'];
+/* 写实彩色照片：按主题分组 */
+const PHOTO_GROUPS=[
+  {t:'彩色经络与穴位示意',d:'现代彩绘的人体经络与穴位标注，彩色呈现更直观。',items:[
+    {k:'photo-meridian-color',t:'彩色经络穴位图',d:'人体经络与穴位的彩色标注示意，含头面、手臂与躯干。',by:'Christina Kung',lic:'CC BY-SA 4.0'},
+    {k:'photo-hegu',t:'合谷穴真人取穴',d:'合谷穴（LI 4）在真人手背上的定位实拍。',by:'Mk2010',lic:'CC BY-SA 3.0'}
+  ]},
+  {t:'针灸治疗实景',d:'真实诊疗场景中的扎针、耳穴与头针操作照片。',items:[
+    {k:'photo-hand-needle',t:'手部针灸',d:'医师在手部穴位施针的特写，可见针刺入穴位。',by:'Lars Plougmann',lic:'CC BY-SA 2.0'},
+    {k:'photo-foot-needle',t:'足部针灸',d:'足部穴位扎针实景，常用于足部疼痛调理。',by:'Joy Walraven',lic:'CC BY-SA 4.0'},
+    {k:'photo-ear',t:'耳穴治疗',d:'耳廓穴位（耳穴）施针特写，耳穴是常用的微针系统。',by:'Sayoshi24',lic:'CC BY-SA 4.0'},
+    {k:'photo-face',t:'面部针灸',d:'面部美容针灸治疗现场，展示面部穴位取穴。',by:'Nargis',lic:'CC BY-SA 3.0'},
+    {k:'photo-scalp',t:'头针治疗',d:'头皮针治疗实景，为真实诊疗场景记录。',by:'U.S. Army / Spc. B. J. Smith Dutton',lic:'Public domain'},
+    {k:'photo-session',t:'病房针灸场景',d:'1983 年青岛医院病房中的针灸治疗场景。',by:'Michael Gäbler',lic:'CC BY 3.0'}
+  ]},
+  {t:'艾灸与器具',d:'艾绒、艾条、雷火灸等常用艾灸材料与施灸实景。',items:[
+    {k:'photo-moxa-floss',t:'艾绒样品',d:'不同年份与规格的艾绒实物对照。',by:'WolfgangMichel',lic:'CC0'},
+    {k:'photo-moxa-stick',t:'艾条与艾灸',d:'艾条、艾炷等灸具与点燃施灸的场景。',by:'Markgran',lic:'CC BY-SA 3.0'},
+    {k:'photo-moxa-cup',t:'雷火灸',d:'雷火灸条实物，为传统艾灸疗法之一。',by:'云在动',lic:'CC BY-SA 4.0'},
+    {k:'photo-moxa-session',t:'艾灸调理现场',d:'艾灸与针灸结合的调理场景，展示传统疗法应用。',by:'Juhu（署名推定）',lic:'Public domain'}
+  ]}
+];
 
 /* 旧版简化示意图坐标（保留作数据参考，不再用于绘图） */
 const FRONT=[
@@ -727,6 +781,20 @@ function renderBody(){
   $('#pointIndex').innerHTML=POINTS.map(p=>`<button class="pill click" data-open="${p.c}" type="button">${p.n}</button>`).join('');
 }
 function renderAtlas(){$('#atlasGrid').innerHTML=ATLAS.map(a=>atlasCard(a.k)).join('');}
+function photoCard(a){
+  return `<figure class="atlas-card photo-card" data-zoom="assets/${a.k}.webp" data-title="${a.t}" data-file="${a.k}">
+    <img src="assets/${a.k}.webp" alt="${a.t}" loading="lazy">
+    <figcaption><span class="photo-badge">写实彩图</span><b>${a.t}</b><span class="adesc">${a.d}<br><span class="srcnote">${a.by} · ${a.lic} · <a href="${srcLink(a.k)}" target="_blank" rel="noopener">原图</a></span></span></figcaption>
+  </figure>`;
+}
+function renderPhotos(){
+  $('#photoGroups').innerHTML=PHOTO_GROUPS.map(g=>`
+    <div class="photo-group">
+      <h3>${g.t}</h3>
+      <p class="lead">${g.d}</p>
+      <div class="atlas-grid">${g.items.map(photoCard).join('')}</div>
+    </div>`).join('');
+}
 function openZoom(src,title,key){
   $('#zoomImg').src=src;
   $('#zoomCap').innerHTML=(title||'图片')+(key?'　·　<a href="'+srcLink(key)+'" target="_blank" rel="noopener">查看原图与授权信息</a>':'');
@@ -796,10 +864,11 @@ function closeDrawer(){$('#drawer').classList.remove('open');$('#overlay').class
 function switchTab(tab){
   state.tab=tab;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-  ['points','body','meridians','atlas','symptoms','guide'].forEach(v=>$('#view-'+v).hidden=(v!==tab));
+  ['points','body','meridians','atlas','photo','symptoms','guide'].forEach(v=>$('#view-'+v).hidden=(v!==tab));
   if(tab==='points')renderPoints();
   if(tab==='body')renderBody();
   if(tab==='atlas')renderAtlas();
+  if(tab==='photo')renderPhotos();
   if(tab==='symptoms')renderSymptoms();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -875,7 +944,7 @@ $('#drawer').addEventListener('click',e=>{
     document.querySelectorAll('#symFilter .chip').forEach(c=>c.classList.toggle('active',c.dataset.sym===state.symCat));}
 });
 $('#overlay').addEventListener('click',closeDrawer);
-const VIEWS=['points','body','meridians','atlas','symptoms','guide'];
+const VIEWS=['points','body','meridians','atlas','photo','symptoms','guide'];
 window.addEventListener('hashchange',()=>{if(VIEWS.includes(location.hash.slice(1)))switchTab(location.hash.slice(1));});
 if(VIEWS.includes(location.hash.slice(1)))switchTab(location.hash.slice(1));
 </script>

@@ -1,158 +1,230 @@
-﻿[
-    {
-        "key":  "mer-lu",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_lung_channel_of_hand_taiyin,_Chinese_Wellcome_L0037830.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-li",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_large_intestine_channel_of_hand_yangming_Wellcome_L0037489.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-st",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_stomach_channel_of_foot_yangming,_Chinese_Wellcome_L0037487.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-sp",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_spleen_channel_of_foot_taiyin,_Chinese_Wellcome_L0037485.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-ht",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_heart_channel_of_hand_shaoyin,_Chinese_Wellcome_L0037816.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-si",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_small_intestine_channel_of_hand_taiyang_Wellcome_L0037818.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-bl",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_bladder_channel_of_foot_taiyang,_Chinese_Wellcome_L0037820.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-ki",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_kidney_channel_of_foot_shaoyin,_Chinese_Wellcome_L0037822.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-pc",
-        "url":  "https://commons.wikimedia.org/wiki/File:Chinese_MS_acu-moxa_point_chart;_Pericardium_channel_Wellcome_L0039524.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  "\nUnknown authorUnknown author"
-    },
-    {
-        "key":  "mer-te",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_sanjiao_channel_of_hand_shaoyang,_Chinese_Wellcome_L0037823.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-gb",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_gall_bladder_channel_of_foot_shaoyang_Wellcome_L0037825.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-lr",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_liver_channel_of_foot_jueyin,_Chinese_Wellcome_L0037826.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-cv",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_renmai_(the_Director_Vessel)_Wellcome_L0037828.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "mer-gv",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_dumai_(Governor_Vessel),_Chinese_Wellcome_L0037827.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "wholebody",
-        "url":  "https://commons.wikimedia.org/wiki/File:Anterior_and_posterior_whole-body_acu-moxa_charts,_Chinese_Wellcome_L0037879.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "figure",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_Figure_Wellcome_L0043761.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "woodmodel",
-        "url":  "https://commons.wikimedia.org/wiki/File:Wooden_acupuncture_model,_Asia,_1600s._Front_detail_view_of_Wellcome_L0057956.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "statue",
-        "url":  "https://commons.wikimedia.org/wiki/File:Ming_Bronze_Acupuncture_Statue_(9834291045).jpg",
-        "license":  "CC0",
-        "artist":  "Gary Todd from Xinzheng, China"
-    },
-    {
-        "key":  "arm",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_points_and_meridians._The_arm._Wellcome_L0035005.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "foot",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_points_and_meridians._The_foot_Wellcome_L0043616.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "chest",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart_of_chest_and_abdomen,_17th_C._Chinese_Wellcome_L0034709.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "headfront",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart_of_front_of_head,_17th_C._Chinese_woodcut_Wellcome_L0034707.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "headback",
-        "url":  "https://commons.wikimedia.org/wiki/File:Acupuncture_chart_of_back_of_head,_17th_C._Chinese_woodblock_Wellcome_L0034708.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "headside",
-        "url":  "https://commons.wikimedia.org/wiki/File:Channels_and_acupoints_of_side_of_head,_neck_and_shoulder_Wellcome_L0037862.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "torsoside",
-        "url":  "https://commons.wikimedia.org/wiki/File:Channels_and_points_of_the_side_of_the_torso,_general_chart_Wellcome_L0037864.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    },
-    {
-        "key":  "threeyin",
-        "url":  "https://commons.wikimedia.org/wiki/File:Three_hand_yin_channels_and_their_acupoints,_general_chart_Wellcome_L0037865.jpg",
-        "license":  "CC BY 4.0",
-        "artist":  ""
-    }
+[
+  {
+    "key": "mer-lu",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_lung_channel_of_hand_taiyin,_Chinese_Wellcome_L0037830.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-li",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_large_intestine_channel_of_hand_yangming_Wellcome_L0037489.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-st",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_stomach_channel_of_foot_yangming,_Chinese_Wellcome_L0037487.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-sp",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_spleen_channel_of_foot_taiyin,_Chinese_Wellcome_L0037485.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-ht",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_heart_channel_of_hand_shaoyin,_Chinese_Wellcome_L0037816.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-si",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_small_intestine_channel_of_hand_taiyang_Wellcome_L0037818.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-bl",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_bladder_channel_of_foot_taiyang,_Chinese_Wellcome_L0037820.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-ki",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_kidney_channel_of_foot_shaoyin,_Chinese_Wellcome_L0037822.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-pc",
+    "url": "https://commons.wikimedia.org/wiki/File:Chinese_MS_acu-moxa_point_chart;_Pericardium_channel_Wellcome_L0039524.jpg",
+    "license": "CC BY 4.0",
+    "artist": "\nUnknown authorUnknown author"
+  },
+  {
+    "key": "mer-te",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_sanjiao_channel_of_hand_shaoyang,_Chinese_Wellcome_L0037823.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-gb",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_gall_bladder_channel_of_foot_shaoyang_Wellcome_L0037825.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-lr",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_liver_channel_of_foot_jueyin,_Chinese_Wellcome_L0037826.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-cv",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_renmai_(the_Director_Vessel)_Wellcome_L0037828.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "mer-gv",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_dumai_(Governor_Vessel),_Chinese_Wellcome_L0037827.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "wholebody",
+    "url": "https://commons.wikimedia.org/wiki/File:Anterior_and_posterior_whole-body_acu-moxa_charts,_Chinese_Wellcome_L0037879.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "figure",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_Figure_Wellcome_L0043761.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "woodmodel",
+    "url": "https://commons.wikimedia.org/wiki/File:Wooden_acupuncture_model,_Asia,_1600s._Front_detail_view_of_Wellcome_L0057956.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "statue",
+    "url": "https://commons.wikimedia.org/wiki/File:Ming_Bronze_Acupuncture_Statue_(9834291045).jpg",
+    "license": "CC0",
+    "artist": "Gary Todd from Xinzheng, China"
+  },
+  {
+    "key": "arm",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_points_and_meridians._The_arm._Wellcome_L0035005.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "foot",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_points_and_meridians._The_foot_Wellcome_L0043616.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "chest",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart_of_chest_and_abdomen,_17th_C._Chinese_Wellcome_L0034709.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "headfront",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart_of_front_of_head,_17th_C._Chinese_woodcut_Wellcome_L0034707.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "headback",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_chart_of_back_of_head,_17th_C._Chinese_woodblock_Wellcome_L0034708.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "headside",
+    "url": "https://commons.wikimedia.org/wiki/File:Channels_and_acupoints_of_side_of_head,_neck_and_shoulder_Wellcome_L0037862.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "torsoside",
+    "url": "https://commons.wikimedia.org/wiki/File:Channels_and_points_of_the_side_of_the_torso,_general_chart_Wellcome_L0037864.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "threeyin",
+    "url": "https://commons.wikimedia.org/wiki/File:Three_hand_yin_channels_and_their_acupoints,_general_chart_Wellcome_L0037865.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  {
+    "key": "photo-hegu",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_point_Hegu_(LI_4).jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Mk2010"
+  },
+  {
+    "key": "photo-hand-needle",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_(812874290).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Lars Plougmann from United States"
+  },
+  {
+    "key": "photo-foot-needle",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_Needles_in_a_Foot_-_Joy_Walraven.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Joy Walraven"
+  },
+  {
+    "key": "photo-ear",
+    "url": "https://commons.wikimedia.org/wiki/File:Auriculotherapie.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Sayoshi24"
+  },
+  {
+    "key": "photo-face",
+    "url": "https://commons.wikimedia.org/wiki/File:Cosmetic_Acupuncture_Treatment_session.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Nargis"
+  },
+  {
+    "key": "photo-session",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_in_the_hospital_room_in_Qingdao_in_July_1983.jpg",
+    "license": "CC BY 3.0",
+    "artist": "Michael Gäbler"
+  },
+  {
+    "key": "photo-scalp",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture_U.S._Army_Afghanistan.jpg",
+    "license": "Public domain",
+    "artist": "Spc. Brian J. Smith Dutton (FORSCOM)"
+  },
+  {
+    "key": "photo-moxa-session",
+    "url": "https://commons.wikimedia.org/wiki/File:Accupuncture_and_moxing.jpg",
+    "license": "Public domain",
+    "artist": "No machine-readable author provided. Juhu assumed (based on copyright claims)."
+  },
+  {
+    "key": "photo-moxa-floss",
+    "url": "https://commons.wikimedia.org/wiki/File:Moxa-samples-from-Japan.jpg",
+    "license": "CC0",
+    "artist": "WolfgangMichel"
+  },
+  {
+    "key": "photo-moxa-stick",
+    "url": "https://commons.wikimedia.org/wiki/File:Moxibustion.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Markgran"
+  },
+  {
+    "key": "photo-moxa-cup",
+    "url": "https://commons.wikimedia.org/wiki/File:%E9%9B%B7%E7%81%AB%E7%81%B8.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "云在动"
+  },
+  {
+    "key": "photo-meridian-color",
+    "url": "https://commons.wikimedia.org/wiki/File:Acupuncture.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Christina Kung"
+  }
 ]

@@ -10,6 +10,7 @@
 | --- | --- |
 | 穴位查询 | 110 个常用穴（十四经 + 经外奇穴），含标准定位、简便取穴、主治、按摩手法、禁忌 |
 | 体表图谱 | 全身穴位古图（正/背面切换）、真人穴位模型照片对照，点图放大看穴名 |
+| 写实彩图 | 12 张真实场景彩色照片，分「彩色经络示意 / 针灸治疗实景 / 艾灸与器具」三组 |
 | 经络循行 | 十二经脉 + 任督二脉，白话循行路线、主治概要，每经配古代循行图 |
 | 症状速查 | 31 组常见不适（头痛、失眠、落枕、腰痛、胃胀、便秘、痛经等）配穴组合 |
 | 取穴与手法 | 手指同身寸图解、骨度分寸表、8 种按摩手法、安全须知 |
@@ -33,7 +34,7 @@
 
 ## 图片来源与授权
 
-页面中的经络图、穴位图均来自 Wikimedia Commons 的 Wellcome Collection 藏品（CC BY 4.0），明代针灸铜人照片为 Gary Todd 拍摄的 CC0 图片。已做 WebP 压缩处理。完整清单如下：
+页面中的经络图、穴位图均来自 Wikimedia Commons 的 Wellcome Collection 藏品（CC BY 4.0），明代针灸铜人照片为 Gary Todd 拍摄的 CC0 图片。新增的 12 张写实彩色照片同样来自 Wikimedia Commons，采用 CC BY、CC BY-SA、CC0 或公有领域许可，已做 WebP 压缩处理。机器可读的完整署名清单见 `assets/credits.json`，网页每张卡片下方也标注了作者、许可与原图链接。古籍图完整清单如下：
 
 | `assets/mer-lu.webp` | CC BY 4.0 | Wellcome Collection | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_lung_channel_of_hand_taiyin,_Chinese_Wellcome_L0037830.jpg) |
 | `assets/mer-li.webp` | CC BY 4.0 | Wellcome Collection | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_chart,_large_intestine_channel_of_hand_yangming_Wellcome_L0037489.jpg) |
@@ -61,6 +62,23 @@
 | `assets/headside.webp` | CC BY 4.0 | Wellcome Collection | [原图](https://commons.wikimedia.org/wiki/File:Channels_and_acupoints_of_side_of_head,_neck_and_shoulder_Wellcome_L0037862.jpg) |
 | `assets/torsoside.webp` | CC BY 4.0 | Wellcome Collection | [原图](https://commons.wikimedia.org/wiki/File:Channels_and_points_of_the_side_of_the_torso,_general_chart_Wellcome_L0037864.jpg) |
 | `assets/threeyin.webp` | CC BY 4.0 | Wellcome Collection | [原图](https://commons.wikimedia.org/wiki/File:Three_hand_yin_channels_and_their_acupoints,_general_chart_Wellcome_L0037865.jpg) |
+
+### 写实彩色照片（新增 12 张）
+
+| 文件 | 许可 | 作者 | 原图 |
+| --- | --- | --- | --- |
+| `assets/photo-meridian-color.webp` | CC BY-SA 4.0 | Christina Kung | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture.jpg) |
+| `assets/photo-hegu.webp` | CC BY-SA 3.0 | Mk2010 | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_point_Hegu_(LI_4).jpg) |
+| `assets/photo-hand-needle.webp` | CC BY-SA 2.0 | Lars Plougmann | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_(812874290).jpg) |
+| `assets/photo-foot-needle.webp` | CC BY-SA 4.0 | Joy Walraven | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_Needles_in_a_Foot_-_Joy_Walraven.jpg) |
+| `assets/photo-ear.webp` | CC BY-SA 4.0 | Sayoshi24 | [原图](https://commons.wikimedia.org/wiki/File:Auriculotherapie.jpg) |
+| `assets/photo-face.webp` | CC BY-SA 3.0 | Nargis | [原图](https://commons.wikimedia.org/wiki/File:Cosmetic_Acupuncture_Treatment_session.JPG) |
+| `assets/photo-scalp.webp` | Public domain | U.S. Army / Spc. B. J. Smith Dutton | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_U.S._Army_Afghanistan.jpg) |
+| `assets/photo-session.webp` | CC BY 3.0 | Michael Gäbler | [原图](https://commons.wikimedia.org/wiki/File:Acupuncture_in_the_hospital_room_in_Qingdao_in_July_1983.jpg) |
+| `assets/photo-moxa-floss.webp` | CC0 | WolfgangMichel | [原图](https://commons.wikimedia.org/wiki/File:Moxa-samples-from-Japan.jpg) |
+| `assets/photo-moxa-stick.webp` | CC BY-SA 3.0 | Markgran | [原图](https://commons.wikimedia.org/wiki/File:Moxibustion.jpg) |
+| `assets/photo-moxa-cup.webp` | CC BY-SA 4.0 | 云在动 | [原图](https://commons.wikimedia.org/wiki/File:%E9%9B%B7%E7%81%AB%E7%81%B8.jpg) |
+| `assets/photo-moxa-session.webp` | Public domain | Juhu（署名推定） | [原图](https://commons.wikimedia.org/wiki/File:Accupuncture_and_moxing.jpg) |
 
 ## 免责声明
 
