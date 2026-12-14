@@ -153,6 +153,8 @@ th{color:var(--jade);font-weight:600;width:48%;background:rgba(47,107,95,.04)}
 .photo-card img{object-fit:cover;height:190px;padding:0;background:#e9e3d6}
 .photo-card figcaption b{font-size:14px}
 .photo-badge{display:inline-block;font-size:10.5px;letter-spacing:.5px;color:var(--cinnabar);border:1px solid #d9a79d;background:var(--cinnabar-soft);border-radius:999px;padding:1px 8px;margin-bottom:4px}
+.photo-name{display:inline-block;font-size:14px;font-weight:600;color:var(--jade);cursor:pointer;border-bottom:1px dashed var(--jade);line-height:1.3}
+.photo-name:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
 .atlas-grid.mini .adesc{display:none}
 .atlas-grid.mini .atlas-card figcaption{padding:7px 9px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atlas-grid.mini .atlas-card figcaption b{font-size:12px;letter-spacing:0}
@@ -314,26 +316,25 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
     <section id="view-atlas" hidden>
       <div class="panel">
         <h2>经络与穴位图谱</h2>
-        <p class="lead">真实人体模型、古代经络循行图与手足头面局部定位图。点击任意图片可放大细看；图片来自 Wikimedia Commons / Wellcome Collection，均标注来源与授权。</p>
+        <p class="lead">十四经彩色真人经络图，以及头面、背部、上肢的彩色真人穴位解剖定位图。点击任意图片可放大细看，逐层对照穴位与经络。</p>
       </div>
-      <div class="atlas-grid" id="atlasGrid"></div>
+      <div id="atlasGrid"></div>
       <div class="panel" style="margin-top:16px">
-        <h2>图片来源与授权</h2>
-        <p class="lead">大部分图片为 Wellcome Collection 藏品，经 Wikimedia Commons 以 CC BY 4.0 发布；明代针灸铜人照片由 Gary Todd 拍摄，为 CC0。图片仅作学习参考，不作为定位的唯一依据。</p>
-        <p style="font-size:12.5px;color:var(--ink2)">每张图谱卡片下方均有「原图」链接，可跳转到 Wikimedia Commons 文件页查看完整署名、来源与许可条款。</p>
+        <h2>图片说明</h2>
+        <p class="lead">本页彩图来自你提供的中医穴位图资料，为真人经络与解剖定位彩图，已压缩为 WebP 便于加载。图片仅作学习参考，穴位精确定位仍以文字描述中的骨性标志与同身寸为准。</p>
       </div>
     </section>
 
     <section id="view-photo" hidden>
       <div class="panel">
-        <h2>写实彩色图鉴</h2>
-        <p class="lead">与上面的古代线稿图谱不同，这里收录的是真实场景下的彩色照片：真人穴位定位、针灸与耳穴治疗现场、艾灸器具与彩色经络示意。点击任意图片可放大细看，并查看原图与授权信息。</p>
-        <p style="font-size:12.5px;color:var(--cinnabar);margin:8px 0 0">提示：照片用于建立直观印象，穴位精确定位仍以文字描述的骨性标志与同身寸为准；针灸、放血等操作请勿自行模仿。</p>
+        <h2>真人取穴彩图</h2>
+        <p class="lead">按头面颈、上肢手、下肢足、躯干等部位分类的真人取穴彩图。同一穴位有多张不同角度或出处的图时一并收录，方便对照定位。点击图片放大，点击穴名打开该穴位的完整详情。</p>
+        <p style="font-size:12.5px;color:var(--cinnabar);margin:8px 0 0">提示：图片用于建立直观印象，穴位精确定位仍以文字描述的骨性标志与同身寸为准。</p>
       </div>
       <div id="photoGroups"></div>
       <div class="panel" style="margin-top:16px">
-        <h2>图片来源与授权</h2>
-        <p class="lead">本页彩色照片均来自 Wikimedia Commons，采用 CC BY、CC BY-SA、CC0 或公有领域（Public domain）许可，已做 WebP 压缩。每张卡片下方标注作者与许可，并提供原图链接。</p>
+        <h2>图片说明</h2>
+        <p class="lead">本页取穴彩图来自你提供的穴位图资料，已压缩为 WebP。重复图片已去重，同一穴位的不同图片均予保留。</p>
       </div>
     </section>
 
@@ -658,34 +659,11 @@ const IMG_FILES={
 'headside':'Channels and acupoints of side of head, neck and shoulder Wellcome L0037862.jpg',
 'torsoside':'Channels and points of the side of the torso, general chart Wellcome L0037864.jpg',
 'threeyin':'Three hand yin channels and their acupoints, general chart Wellcome L0037865.jpg',
-'photo-hegu':'Acupuncture point Hegu (LI 4).jpg',
-'photo-hand-needle':'Acupuncture (812874290).jpg',
-'photo-foot-needle':'Acupuncture Needles in a Foot - Joy Walraven.jpg',
-'photo-ear':'Auriculotherapie.jpg',
-'photo-face':'Cosmetic Acupuncture Treatment session.JPG',
-'photo-session':'Acupuncture in the hospital room in Qingdao in July 1983.jpg',
-'photo-scalp':'Acupuncture U.S. Army Afghanistan.jpg',
-'photo-moxa-session':'Accupuncture and moxing.jpg',
-'photo-moxa-floss':'Moxa-samples-from-Japan.jpg',
-'photo-moxa-stick':'Moxibustion.jpg',
-'photo-moxa-cup':'雷火灸.jpg',
-'photo-meridian-color':'Acupuncture.jpg'
 };
 function srcLink(k){return 'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent((IMG_FILES[k]||'').replace(/ /g,'_'));}
-const ATLAS=[
-{k:'wholebody',t:'全身穴位正背面图',d:'正面与背面穴位总图，含穴名标注。'},
-{k:'figure',t:'人体穴位模型',d:'真实人体模型上的穴位与经络标注。'},
-{k:'woodmodel',t:'针灸铜人局部',d:'古代木质针灸模型，显示体表经络。'},
-{k:'statue',t:'明代针灸铜人',d:'全身铜人像，传统针灸教学模型。'},
-{k:'arm',t:'上肢穴位与经络',d:'手臂部穴位定位示意图。'},
-{k:'foot',t:'足部穴位与经络',d:'足部穴位定位示意图。'},
-{k:'chest',t:'胸腹部穴位图',d:'胸腹部穴位与经络分布。'},
-{k:'headfront',t:'头面穴位（正面）',d:'头面部正面穴位图。'},
-{k:'headback',t:'头项穴位（背面）',d:'头项部背面穴位图。'},
-{k:'headside',t:'头颈肩侧面经络',d:'头、颈、肩部侧面经络与穴位。'},
-{k:'torsoside',t:'躯干侧面经络',d:'躯干侧面经络与穴位总图。'},
-{k:'threeyin',t:'手三阴经穴位',d:'肺经、心经、心包经总图。'}
-];
+const ATLAS=[]; // 穴位图谱改用 CAISE_GROUPS + POINT_GROUPS 渲染
+const CAISE_GROUPS=[{"t": "背部脏腑穴位剖面", "d": "真人解剖彩图，逐层显示背部肌肉、脊柱与脏腑对应的穴位分区。", "items": [{"k": "caise-back-1", "g": "back", "label": "背部脏腑穴位剖面", "n": "背部脏腑穴位剖面 1"}, {"k": "caise-back-2", "g": "back", "label": "背部脏腑穴位剖面", "n": "背部脏腑穴位剖面 2"}, {"k": "caise-back-3", "g": "back", "label": "背部脏腑穴位剖面", "n": "背部脏腑穴位剖面 3"}, {"k": "caise-back-4", "g": "back", "label": "背部脏腑穴位剖面", "n": "背部脏腑穴位剖面 4"}, {"k": "caise-back-5", "g": "back", "label": "背部脏腑穴位剖面", "n": "背部脏腑穴位剖面 5"}, {"k": "caise-back-6", "g": "back", "label": "背部脏腑穴位剖面", "n": "背部脏腑穴位剖面 6"}, {"k": "caise-back-7", "g": "back", "label": "背部脏腑穴位剖面", "n": "背部脏腑穴位剖面 7"}]}, {"t": "头面颈穴位彩图", "d": "真人头面与颈项部彩图，标注面部、头顶部穴位与经络。", "items": [{"k": "caise-head-1", "g": "head", "label": "头面颈穴位彩图", "n": "头面颈穴位彩图 1"}, {"k": "caise-head-2", "g": "head", "label": "头面颈穴位彩图", "n": "头面颈穴位彩图 2"}, {"k": "caise-head-3", "g": "head", "label": "头面颈穴位彩图", "n": "头面颈穴位彩图 3"}, {"k": "caise-head-4", "g": "head", "label": "头面颈穴位彩图", "n": "头面颈穴位彩图 4"}, {"k": "caise-head-5", "g": "head", "label": "头面颈穴位彩图", "n": "头面颈穴位彩图 5"}, {"k": "caise-head-6", "g": "head", "label": "头面颈穴位彩图", "n": "头面颈穴位彩图 6"}]}, {"t": "上肢手部穴位彩图", "d": "真人上肢与手部彩图，标注手臂经络与手部穴位。", "items": [{"k": "caise-hand-1", "g": "hand", "label": "上肢手部穴位彩图", "n": "上肢手部穴位彩图 1"}, {"k": "caise-hand-2", "g": "hand", "label": "上肢手部穴位彩图", "n": "上肢手部穴位彩图 2"}, {"k": "caise-hand-3", "g": "hand", "label": "上肢手部穴位彩图", "n": "上肢手部穴位彩图 3"}, {"k": "caise-hand-4", "g": "hand", "label": "上肢手部穴位彩图", "n": "上肢手部穴位彩图 4"}, {"k": "caise-hand-5", "g": "hand", "label": "上肢手部穴位彩图", "n": "上肢手部穴位彩图 5"}, {"k": "caise-hand-6", "g": "hand", "label": "上肢手部穴位彩图", "n": "上肢手部穴位彩图 6"}, {"k": "caise-hand-7", "g": "hand", "label": "上肢手部穴位彩图", "n": "上肢手部穴位彩图 7"}, {"k": "caise-hand-8", "g": "hand", "label": "上肢手部穴位彩图", "n": "上肢手部穴位彩图 8"}]}];
+const POINT_GROUPS=[{"t": "头面颈部", "d": "头面、颈项部的真人取穴图，含人中、迎香、攒竹、风池、百会等。", "items": [{"k": "pt-d2-image9", "n": "人中"}, {"k": "pt-d2-image14", "n": "听宫"}, {"k": "pt-d2-image15", "n": "人中"}, {"k": "acu-GV14", "n": "大椎"}, {"k": "pt-d2-image23", "n": "颈项穴位"}, {"k": "acu-TE23", "n": "丝竹空"}, {"k": "pt-d2-image28", "n": "颧髎"}, {"k": "acu-ST1", "n": "承泣"}, {"k": "pt-d2-image35", "n": "攒竹"}, {"k": "pt-d2-image40", "n": "肩井"}, {"k": "acu-LI20", "n": "迎香"}, {"k": "pt-d2-image48", "n": "大椎"}, {"k": "pt-d2-image55", "n": "神庭"}, {"k": "pt-d2-image62", "n": "风府"}, {"k": "pt-d2-image63", "n": "风池"}, {"k": "acu-GB8", "n": "率谷"}, {"k": "acu-GB20", "n": "风池"}, {"k": "acu-BL10", "n": "天柱"}, {"k": "acu-GV20", "n": "百会"}, {"k": "acu-CV24", "n": "承浆"}, {"k": "pt-d2-image82", "n": "颊车"}, {"k": "acu-GV26", "n": "人中"}]}, {"t": "上肢手部", "d": "上肢与手部的真人取穴图，含合谷、内关、曲池、外关、少商等。", "items": [{"k": "acu-PC6", "n": "内关"}, {"k": "pt-d2-image2", "n": "合谷"}, {"k": "pt-d2-image3", "n": "手部穴位"}, {"k": "pt-d2-image4", "n": "手部穴位"}, {"k": "pt-d2-image11", "n": "鱼际"}, {"k": "pt-d2-image13", "n": "少海"}, {"k": "pt-d2-image18", "n": "曲池"}, {"k": "pt-d2-image39", "n": "手背穴位"}, {"k": "pt-d2-image44", "n": "曲池"}, {"k": "pt-d2-image45", "n": "前臂穴位"}, {"k": "acu-SI3", "n": "后溪"}, {"k": "acu-LU11", "n": "少商"}, {"k": "acu-LU10", "n": "鱼际"}, {"k": "pt-d2-image54", "n": "肩贞"}, {"k": "pt-d2-image56", "n": "内关"}, {"k": "pt-d2-image57", "n": "肩髃"}, {"k": "pt-d2-image71", "n": "商阳"}, {"k": "pt-d2-image73", "n": "后溪"}, {"k": "pt-d2-image74", "n": "列缺"}, {"k": "pt-d2-image76", "n": "外关"}, {"k": "pt-d2-image77", "n": "太渊"}, {"k": "acu-TE5", "n": "外关"}, {"k": "acu-EX-UE11", "n": "十宣"}, {"k": "pt-d2-image84", "n": "十宣"}, {"k": "pt-d1-image6", "n": "手背穴位"}, {"k": "acu-LI4", "n": "合谷"}, {"k": "acu-LI11", "n": "曲池"}, {"k": "acu-HT3", "n": "少海"}, {"k": "pt-d1-image16", "n": "手部穴位"}]}, {"t": "下肢足部", "d": "下肢与足部的真人取穴图，含足三里、三阴交、涌泉、太溪、血海等。", "items": [{"k": "acu-GB30", "n": "环跳"}, {"k": "pt-d2-image6", "n": "足部穴位"}, {"k": "pt-d2-image7", "n": "太溪"}, {"k": "pt-d2-image8", "n": "足踝穴位"}, {"k": "pt-d2-image10", "n": "血海"}, {"k": "pt-d2-image12", "n": "公孙"}, {"k": "pt-d2-image16", "n": "血海"}, {"k": "acu-KI1", "n": "涌泉"}, {"k": "acu-LR8", "n": "曲泉"}, {"k": "pt-d2-image20", "n": "复溜"}, {"k": "pt-d2-image24", "n": "然谷"}, {"k": "pt-d2-image25", "n": "太溪"}, {"k": "pt-d2-image30", "n": "足三里"}, {"k": "pt-d2-image31", "n": "厉兑"}, {"k": "pt-d2-image34", "n": "行间"}, {"k": "pt-d2-image37", "n": "太溪"}, {"k": "pt-d2-image38", "n": "足底穴位"}, {"k": "pt-d2-image41", "n": "足部穴位"}, {"k": "pt-d2-image58", "n": "阴陵泉"}, {"k": "pt-d2-image59", "n": "足三里"}, {"k": "pt-d2-image60", "n": "阳陵泉"}, {"k": "acu-ST40", "n": "丰隆"}, {"k": "pt-d2-image64", "n": "内庭"}, {"k": "acu-ST44", "n": "内庭"}, {"k": "pt-d2-image68", "n": "大敦"}, {"k": "acu-LR1", "n": "大敦"}, {"k": "acu-KI7", "n": "复溜"}, {"k": "pt-d2-image75", "n": "阴陵泉"}, {"k": "acu-ST36", "n": "足三里"}, {"k": "acu-LR3", "n": "太冲"}, {"k": "pt-d1-image10", "n": "公孙"}, {"k": "acu-SP4", "n": "公孙"}, {"k": "acu-KI3", "n": "太溪"}]}, {"t": "躯干", "d": "胸腹与背腰部的真人取穴图，含天枢、中府、背俞穴等。", "items": [{"k": "pt-d2-image21", "n": "背俞穴"}, {"k": "acu-ST25", "n": "天枢"}, {"k": "pt-d2-image33", "n": "水道"}, {"k": "pt-d2-image36", "n": "背俞穴"}, {"k": "pt-d2-image47", "n": "背部膀胱经"}, {"k": "acu-CV22", "n": "天突"}, {"k": "acu-LU1", "n": "中府"}, {"k": "pt-d2-image69", "n": "背俞穴"}]}, {"t": "耳穴", "d": "耳廓穴位（耳穴）定位图。", "items": [{"k": "pt-d2-image43", "n": "耳穴"}]}, {"t": "经络示意", "d": "经络循行与取穴示意图。", "items": [{"k": "pt-d2-image51", "n": "肺经示意"}, {"k": "pt-d1-image13", "n": "穴位示意"}]}];
 const BODY_REFS=['figure','woodmodel','statue'];
 // 有专属真人取穴图的穴位（来自用户提供的取穴图资料）→ {n:穴名}
 const POINT_PHOTO={
@@ -695,27 +673,6 @@ const POINT_PHOTO={
  'ST44':'内庭','GV14':'大椎','LR1':'大敦','KI7':'复溜','TE5':'外关','BL10':'天柱','GV20':'百会','CV24':'承浆',
  'EX-UE11':'十宣'
 };
-/* 写实彩色照片：按主题分组 */
-const PHOTO_GROUPS=[
-  {t:'彩色经络与穴位示意',d:'现代彩绘的人体经络与穴位标注，彩色呈现更直观。',items:[
-    {k:'photo-meridian-color',t:'彩色经络穴位图',d:'人体经络与穴位的彩色标注示意，含头面、手臂与躯干。',by:'Christina Kung',lic:'CC BY-SA 4.0'},
-    {k:'photo-hegu',t:'合谷穴真人取穴',d:'合谷穴（LI 4）在真人手背上的定位实拍。',by:'Mk2010',lic:'CC BY-SA 3.0'}
-  ]},
-  {t:'针灸治疗实景',d:'真实诊疗场景中的扎针、耳穴与头针操作照片。',items:[
-    {k:'photo-hand-needle',t:'手部针灸',d:'医师在手部穴位施针的特写，可见针刺入穴位。',by:'Lars Plougmann',lic:'CC BY-SA 2.0'},
-    {k:'photo-foot-needle',t:'足部针灸',d:'足部穴位扎针实景，常用于足部疼痛调理。',by:'Joy Walraven',lic:'CC BY-SA 4.0'},
-    {k:'photo-ear',t:'耳穴治疗',d:'耳廓穴位（耳穴）施针特写，耳穴是常用的微针系统。',by:'Sayoshi24',lic:'CC BY-SA 4.0'},
-    {k:'photo-face',t:'面部针灸',d:'面部美容针灸治疗现场，展示面部穴位取穴。',by:'Nargis',lic:'CC BY-SA 3.0'},
-    {k:'photo-scalp',t:'头针治疗',d:'头皮针治疗实景，为真实诊疗场景记录。',by:'U.S. Army / Spc. B. J. Smith Dutton',lic:'Public domain'},
-    {k:'photo-session',t:'病房针灸场景',d:'1983 年青岛医院病房中的针灸治疗场景。',by:'Michael Gäbler',lic:'CC BY 3.0'}
-  ]},
-  {t:'艾灸与器具',d:'艾绒、艾条、雷火灸等常用艾灸材料与施灸实景。',items:[
-    {k:'photo-moxa-floss',t:'艾绒样品',d:'不同年份与规格的艾绒实物对照。',by:'WolfgangMichel',lic:'CC0'},
-    {k:'photo-moxa-stick',t:'艾条与艾灸',d:'艾条、艾炷等灸具与点燃施灸的场景。',by:'Markgran',lic:'CC BY-SA 3.0'},
-    {k:'photo-moxa-cup',t:'雷火灸',d:'雷火灸条实物，为传统艾灸疗法之一。',by:'云在动',lic:'CC BY-SA 4.0'},
-    {k:'photo-moxa-session',t:'艾灸调理现场',d:'艾灸与针灸结合的调理场景，展示传统疗法应用。',by:'Juhu（署名推定）',lic:'Public domain'}
-  ]}
-];
 
 /* 旧版简化示意图坐标（保留作数据参考，不再用于绘图） */
 const FRONT=[
@@ -841,19 +798,41 @@ function renderBody(){
   }).join('');
   $('#pointIndex').innerHTML=POINTS.map(p=>`<button class="pill click" data-open="${p.c}" type="button">${p.n}</button>`).join('');
 }
-function renderAtlas(){$('#atlasGrid').innerHTML=ATLAS.map(a=>atlasCard(a.k)).join('');}
-function photoCard(a){
-  return `<figure class="atlas-card photo-card" data-zoom="assets/${a.k}.webp" data-title="${a.t}" data-file="${a.k}">
-    <img src="assets/${a.k}.webp" alt="${a.t}" loading="lazy">
-    <figcaption><span class="photo-badge">写实彩图</span><b>${a.t}</b><span class="adesc">${a.d}<br><span class="srcnote">${a.by} · ${a.lic} · <a href="${srcLink(a.k)}" target="_blank" rel="noopener">原图</a></span></span></figcaption>
+/* 通用彩图卡片（用户提供的彩图资料，无外部授权链接） */
+function resCard(a,badge){
+  return `<figure class="atlas-card photo-card" data-zoom="assets/${a.k}.webp" data-title="${a.t||a.n}">
+    <img src="assets/${a.k}.webp" alt="${a.t||a.n}" loading="lazy">
+    <figcaption>${badge?`<span class="photo-badge">${badge}</span>`:''}<b>${a.t||a.n}</b>${a.d?`<span class="adesc">${a.d}</span>`:''}</figcaption>
   </figure>`;
 }
+function renderAtlas(){
+  let html='';
+  // 彩色经络真人图（十四经）
+  html+=`<div class="photo-group"><h3>十四经彩色真人经络图</h3>
+    <p class="lead">标注穴名与经络循行的真人彩图，点击放大细看。</p>
+    <div class="atlas-grid">${MERIDIANS.filter(m=>m.id!=='EX').map(m=>resCard({k:'merg-'+m.id,t:m.name+' · 真人经络图',d:m.name+'彩色真人图，沿经络标注穴名'},'经络彩图')).join('')}</div></div>`;
+  // 真人彩色解剖定位图
+  html+=CAISE_GROUPS.map(g=>`
+    <div class="photo-group"><h3>${g.t}</h3>
+      <p class="lead">${g.d}</p>
+      <div class="atlas-grid">${g.items.map(a=>resCard({k:a.k,t:a.n,d:'真人彩色穴位定位图，点击放大'},'穴位彩图')).join('')}</div>
+    </div>`).join('');
+  $('#atlasGrid').innerHTML=html;
+}
 function renderPhotos(){
-  $('#photoGroups').innerHTML=PHOTO_GROUPS.map(g=>`
+  $('#photoGroups').innerHTML=POINT_GROUPS.map(g=>`
     <div class="photo-group">
       <h3>${g.t}</h3>
       <p class="lead">${g.d}</p>
-      <div class="atlas-grid">${g.items.map(photoCard).join('')}</div>
+      <div class="atlas-grid">${g.items.map(a=>{
+        const nm=a.n.replace(/[0-9]/g,'');
+        const p=Object.values(pointById).find(x=>x.n===nm);
+        const nameHtml=p?`<span class="photo-name" data-open="${p.c}" title="打开${p.n}详情">${a.n}</span>`:`<b>${a.n}</b>`;
+        return `<figure class="atlas-card photo-card" data-zoom="assets/${a.k}.webp" data-title="${a.n} · 真人取穴图">
+          <img src="assets/${a.k}.webp" alt="${a.n}取穴图" loading="lazy">
+          <figcaption><span class="photo-badge">取穴图</span>${nameHtml}</figcaption>
+        </figure>`;
+      }).join('')}</div>
     </div>`).join('');
 }
 function openZoom(src,title,key){
@@ -1010,7 +989,7 @@ $('#bodyColorSel').addEventListener('change',e=>{state.bodyColor=e.target.value;
 $('#pointIndex').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPoint(b.dataset.open);});
 document.addEventListener('click',e=>{
   if(e.target.closest('a'))return;
-  const nm=e.target.closest('.ag .agn[data-open]');
+  const nm=e.target.closest('.ag .agn[data-open], .photo-name[data-open]');
   if(nm){openPoint(nm.dataset.open);return;}
   const z=e.target.closest('[data-zoom]');
   if(z){openZoom(z.dataset.zoom,z.dataset.title,z.dataset.file);return;}
