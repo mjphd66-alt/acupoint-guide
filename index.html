@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="中医经络穴位速查：穴位定位、简便取穴、主治、按摩手法、经络循行与症状配穴，可离线使用。">
+<title>经络穴位速查 · 中医按摩保健手册</title>
+<style>
+:root{
+  --paper:#f6f2e9; --paper2:#fffdf7; --ink:#2b2a26; --ink2:#5c584f; --ink3:#8a8477;
+  --line:#e5ddcc; --jade:#2f6b5f; --jade-soft:#e7f0ec; --cinnabar:#a8453a; --cinnabar-soft:#f8e9e5;
+  --gold:#a97c35; --shadow:0 2px 6px rgba(63,52,30,.05),0 12px 30px rgba(63,52,30,.07);
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 12% 8%,rgba(173,196,175,.18),transparent 42%),radial-gradient(circle at 88% 82%,rgba(196,166,120,.14),transparent 45%)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--jade)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px 70px}
+
+/* header */
+header.top{padding:38px 0 22px;position:relative}
+.brand{display:flex;align-items:flex-start;gap:16px}
+.seal{width:52px;height:52px;flex:0 0 52px;border:2px solid var(--cinnabar);border-radius:8px;color:var(--cinnabar);font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.15;display:flex;align-items:center;justify-content:center;letter-spacing:2px;transform:rotate(-3deg);background:rgba(168,69,58,.04)}
+h1{font-family:var(--serif);font-size:32px;line-height:1.2;margin:0;letter-spacing:3px;font-weight:700}
+.sub{margin:6px 0 0;color:var(--ink2);font-size:13px;letter-spacing:.5px}
+.top-note{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.top-note i{width:7px;height:7px;border-radius:50%;background:var(--cinnabar);display:inline-block}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.93);backdrop-filter:blur(10px);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:10px;align-items:center}
+.search{flex:1;display:flex;align-items:center;gap:9px;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:0 14px;box-shadow:var(--shadow)}
+.search svg{flex:0 0 18px;color:var(--ink3)}
+.search input{border:0;outline:0;background:transparent;width:100%;padding:12px 0;font-size:14px}
+.search input::placeholder{color:var(--ink3)}
+.kbd{border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:11px;color:var(--ink3)}
+.favbtn{border:1px solid var(--line);background:var(--paper2);border-radius:12px;padding:11px 15px;white-space:nowrap;color:var(--ink2);transition:.2s}
+.favbtn.on{background:var(--cinnabar-soft);border-color:#d9a79d;color:var(--cinnabar)}
+.tabs{display:flex;gap:6px;margin-top:11px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid transparent;background:transparent;border-radius:9px;padding:8px 15px;color:var(--ink2);white-space:nowrap;transition:.2s;font-size:14px}
+.tab:hover{background:rgba(255,255,255,.6)}
+.tab.active{background:var(--jade);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(47,107,95,.22)}
+
+/* filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.fgroup{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.flabel{font-size:12px;color:var(--ink3);margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink2);transition:.16s}
+.chip:hover{border-color:var(--jade);color:var(--jade)}
+.chip.active{background:var(--jade-soft);border-color:#9cc3b7;color:var(--jade);font-weight:600}
+.resultbar{display:flex;align-items:center;gap:10px;margin:14px 0 16px;color:var(--ink3);font-size:12px}
+.resultbar b{color:var(--jade);font-size:14px}
+.hr{flex:1;height:1px;background:var(--line)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.pcard{position:relative;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:16px 17px 15px;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;outline:0}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-3px);border-color:#b9cfc5;box-shadow:0 8px 22px rgba(47,107,95,.12)}
+.pcard h3{font-family:var(--serif);font-size:21px;margin:0;letter-spacing:2px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.pcard h3 .py{font-family:var(--sans);font-size:10px;letter-spacing:1px;color:var(--ink3);font-weight:400}
+.pcode{position:absolute;right:15px;top:16px;font-size:11px;color:var(--ink3);letter-spacing:1px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.badges{display:flex;gap:6px;margin:9px 0 10px;flex-wrap:wrap;padding-right:42px}
+.badge{font-size:11px;padding:2px 8px;border-radius:5px;background:var(--jade-soft);color:var(--jade)}
+.badge.ghost{background:var(--paper);color:var(--ink3);border:1px solid var(--line)}
+.badge.warn{background:var(--cinnabar-soft);color:var(--cinnabar)}
+.loc{font-size:12.5px;color:var(--ink2);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:43px}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:11px;color:var(--gold);background:rgba(169,124,53,.08);border-radius:4px;padding:2px 7px}
+.star{position:absolute;right:15px;bottom:13px;border:0;background:transparent;font-size:11px;color:var(--ink3);padding:3px 5px;border-radius:5px}
+.star:hover{background:var(--paper)}
+.star.on{color:var(--cinnabar);font-weight:600}
+.empty{text-align:center;padding:70px 20px;color:var(--ink3)}
+.empty h3{font-family:var(--serif);color:var(--ink2);font-size:20px}
+
+/* panels common */
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h2{font-family:var(--serif);font-size:21px;margin:0 0 4px;letter-spacing:1px}
+.panel .lead{color:var(--ink2);font-size:13px;margin:0 0 16px}
+.pillrow{display:flex;flex-wrap:wrap;gap:7px}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 11px;font-size:12px;color:var(--ink2)}
+.pill.arrow{border:0;background:transparent;color:var(--ink3);padding:5px 1px}
+.pill.click{background:var(--jade-soft);border-color:#bfd6cd;color:var(--jade);cursor:pointer}
+.pill.click:hover{background:#d8e9e2}
+
+/* meridians */
+.merlist{display:grid;gap:12px}
+.mer{background:var(--paper2);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.mer-head{display:flex;align-items:center;gap:13px;padding:15px 18px;cursor:pointer;user-select:none}
+.mer-head:hover{background:#fbf9f2}
+.mnum{width:32px;height:32px;border-radius:9px;background:var(--jade-soft);color:var(--jade);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:14px;flex:0 0 32px}
+.mer-head strong{font-family:var(--serif);font-size:18px;letter-spacing:1px}
+.mer-head .abbr{font-size:11px;color:var(--ink3);letter-spacing:1px;margin-left:5px}
+.mer-head .cat{font-size:11px;color:var(--ink3);margin-left:auto}
+.chev{color:var(--ink3);transition:transform .2s}
+.mer.open .chev{transform:rotate(90deg)}
+.mer-body{display:none;padding:0 18px 18px;border-top:1px dashed var(--line)}
+.mer.open .mer-body{display:block}
+.mer-body p{margin:14px 0 8px;font-size:13.5px;color:var(--ink2)}
+.mer-body .lbl{font-size:12px;color:var(--jade);font-weight:600;letter-spacing:1px;margin-top:16px}
+.mer-body .pts{margin-top:8px}
+
+/* symptom cards */
+.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.sym{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow)}
+.sym h3{font-family:var(--serif);font-size:19px;margin:0 0 5px;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.sym h3::before{content:"";width:4px;height:17px;background:var(--cinnabar);border-radius:2px}
+.sym .desc{font-size:12.5px;color:var(--ink2);margin:0 0 11px}
+.sym .ptline{display:flex;flex-wrap:wrap;gap:6px}
+.sym .tip{font-size:11.5px;color:var(--ink3);margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* body map */
+.bodylayout{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
+.mapside{display:flex;flex-direction:column;align-items:center}
+.viewtoggle{display:flex;gap:5px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:12px}
+.viewtoggle button{border:0;background:transparent;padding:6px 20px;border-radius:7px;color:var(--ink2)}
+.viewtoggle button.active{background:var(--jade);color:#fff}
+/* guide */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.gcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+.gcard h3{font-family:var(--serif);font-size:17px;margin:0 0 7px}
+.gcard p{font-size:12.5px;color:var(--ink2);margin:0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+th{color:var(--jade);font-weight:600;width:48%;background:rgba(47,107,95,.04)}
+.safety{background:var(--cinnabar-soft);border:1px solid #e6c2b9;border-radius:14px;padding:20px 24px}
+.safety h2{color:var(--cinnabar)}
+.safety ul{margin:10px 0 0;padding-left:20px;font-size:13px;color:#6d3b34}
+.safety li{margin:6px 0}
+.cun{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.cun figure{margin:0;text-align:center;width:150px}
+.cun svg{background:#fff;border:1px solid var(--line);border-radius:10px}
+.cun figcaption{font-size:12px;color:var(--ink2);margin-top:5px}
+
+/* image atlas */
+.img-hero{display:block;height:min(74vh,980px);width:auto;max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in;box-shadow:var(--shadow)}
+.img-cap{font-size:11.5px;color:var(--ink3);text-align:center;margin:8px 0 0}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.atlas-grid.mini{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
+.atlas-card{display:block;background:var(--paper2);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
+.atlas-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(47,107,95,.13)}
+.atlas-card img{display:block;width:100%;height:230px;object-fit:contain;background:#f4efe4;padding:6px}
+.atlas-grid.mini .atlas-card img{height:118px}
+.atlas-grid.mini .adesc{display:none}
+.atlas-grid.mini .atlas-card figcaption{padding:7px 9px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atlas-grid.mini .atlas-card figcaption b{font-size:12px;letter-spacing:0}
+.atlas-card figcaption{padding:9px 12px 11px;font-size:12px;color:var(--ink2);line-height:1.5}
+.atlas-card figcaption b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:1px;margin-bottom:2px}
+.mer-chart{display:block;width:min(100%,360px);max-height:460px;object-fit:contain;margin:14px auto 2px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in}
+.srcnote{font-size:11px;color:var(--ink3);text-align:center;margin:4px 0 0}
+.srcnote a{color:var(--jade);text-decoration:none;border-bottom:1px dotted #9cc3b7}
+.zoomlay{position:fixed;inset:0;z-index:100;background:rgba(22,20,16,.9);display:none;align-items:center;justify-content:center;flex-direction:column;padding:26px}
+.zoomlay.show{display:flex}
+.zoomlay img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:5px;box-shadow:0 22px 70px rgba(0,0,0,.5)}
+.zoomlay .cap{color:#e8e3d8;font-size:13px;margin-top:13px;text-align:center;line-height:1.7}
+.zoomlay .cap a{color:#9fd2c2}
+.zoomlay .x{position:absolute;top:16px;right:20px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:9px;width:40px;height:40px;font-size:22px;line-height:1}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(30,28,22,.34);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(520px,100%);background:var(--paper2);z-index:70;box-shadow:-16px 0 40px rgba(0,0,0,.12);transform:translateX(103%);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:26px 30px 60px}
+.drawer.open{transform:none}
+.drawer .close{position:absolute;right:18px;top:16px;border:1px solid var(--line);background:var(--paper);border-radius:8px;width:32px;height:32px;font-size:18px;line-height:1;color:var(--ink2)}
+.drawer h2{font-family:var(--serif);font-size:34px;margin:6px 0 2px;letter-spacing:4px}
+.drawer .dpy{color:var(--ink3);font-size:12px;letter-spacing:2px}
+.drawer .dbadges{display:flex;gap:7px;margin:14px 0 20px;flex-wrap:wrap}
+.dsec{border-top:1px solid var(--line);padding:15px 0}
+.dsec h4{font-size:12px;color:var(--jade);letter-spacing:2px;margin:0 0 7px;font-weight:700}
+.dsec p{margin:0;font-size:14px;color:var(--ink2)}
+.dsec.warn h4{color:var(--cinnabar)}
+.dsec.warn p{color:#7d443b;background:var(--cinnabar-soft);padding:10px 12px;border-radius:8px}
+.dsec.act p{background:var(--jade-soft);padding:10px 12px;border-radius:8px;color:#2a5b52}
+.drel{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.dfav{width:100%;margin-top:18px;border:1px solid var(--jade);background:var(--jade);color:#fff;border-radius:10px;padding:11px;font-weight:600}
+.dfav.on{background:var(--cinnabar);border-color:var(--cinnabar)}
+
+footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line-height:1.9}
+@media(max-width:820px){
+ .top-note{margin-left:0;order:3;width:100%;justify-content:center}
+ .brand{flex-wrap:wrap}
+ h1{font-size:26px}
+ .bodylayout{grid-template-columns:1fr}
+ .panel{padding:18px 16px}
+ .wrap{padding:0 14px 50px}
+}
+@media(max-width:480px){
+ header.top{padding-top:24px}
+ h1{font-size:23px}
+ .grid{grid-template-columns:1fr}
+ .symgrid{grid-template-columns:1fr}
+ .drawer{padding:24px 20px 50px}
+ .kbd{display:none}
+}
+@media print{.toolbar,.star,.favbtn,.overlay,.drawer{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="seal">经络<br>速查</div>
+      <div>
+        <h1>经络穴位速查</h1>
+        <p class="sub">定位 · 取穴 · 主治 · 按摩手法 · 经络循行 &nbsp;｜&nbsp; 可离线使用</p>
+      </div>
+      <div class="top-note"><i></i>日常保健参考，不替代医生诊疗</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="searchrow">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="搜穴位名 / 拼音 / 编号 / 主治，例如：合谷、zusanli、失眠" autocomplete="off">
+        <span class="kbd">/</span>
+      </label>
+      <button class="favbtn" id="favToggle" type="button">☆ 只看收藏</button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="points" type="button">穴位查询</button>
+      <button class="tab" data-tab="body" type="button">体表图谱</button>
+      <button class="tab" data-tab="meridians" type="button">经络循行</button>
+      <button class="tab" data-tab="atlas" type="button">穴位图谱</button>
+      <button class="tab" data-tab="symptoms" type="button">症状速查</button>
+      <button class="tab" data-tab="guide" type="button">取穴与手法</button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="view-points">
+      <div class="filters">
+        <div class="fgroup" id="merFilter"><span class="flabel">经络</span></div>
+        <div class="fgroup" id="areaFilter"><span class="flabel">部位</span></div>
+      </div>
+      <div class="resultbar"><span>共找到 <b id="count">0</b> 个穴位</span><span class="hr"></span><span>点击卡片查看完整定位与按摩方法</span></div>
+      <div class="grid" id="pointGrid"></div>
+    </section>
+
+    <section id="view-body" hidden>
+      <div class="panel">
+        <h2>体表穴位图 · 正面对照</h2>
+        <p class="lead">采用 Wellcome Collection 收藏的全身穴位图（正面图 / 背面图）。点击图片可放大查看穴位标注；精确定位仍以文字描述中的骨性标志和同身寸为准。</p>
+        <div class="bodylayout">
+          <div class="mapside">
+            <div class="viewtoggle" id="bodyToggle">
+              <button class="active" data-view="front" type="button">正面图</button>
+              <button data-view="back" type="button">背面图</button>
+            </div>
+            <img id="bodyImg" class="img-hero" src="assets/body-front.webp" alt="正面穴位图">
+            <p class="img-cap">点击图片放大 · 图中穴位为传统标注，位置存在个体差异</p>
+          </div>
+          <div>
+            <div class="gcard" style="margin-bottom:14px">
+              <h3>真人 / 模型对照</h3>
+              <p>下面三张是真实人体穴位模型与针灸铜人的照片，帮助把平面图上的穴位对应到立体的人体。点击放大。</p>
+              <div class="atlas-grid mini" id="bodyRefs"></div>
+            </div>
+            <div class="gcard" style="margin-top:14px">
+              <h3>常用穴位速点</h3>
+              <p>按部位查找，点击穴位名打开标准定位、简便取穴与按摩方法。</p>
+              <div class="pillrow" id="pointIndex"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-meridians" hidden>
+      <div class="panel">
+        <h2>十二经脉流注顺序</h2>
+        <p class="lead">气血在十二经中循环流注，首尾相接，环周不休。点击名称可跳到该经详情。</p>
+        <div class="pillrow" id="flowRow"></div>
+      </div>
+      <div class="panel">
+        <h2>经络循行与主治概要</h2>
+        <p class="lead">以下为通俗白话版循行路线，便于建立整体印象；穴位按经归属，点击可查看详情。</p>
+        <div class="merlist" id="merList"></div>
+      </div>
+    </section>
+
+    <section id="view-atlas" hidden>
+      <div class="panel">
+        <h2>经络与穴位图谱</h2>
+        <p class="lead">真实人体模型、古代经络循行图与手足头面局部定位图。点击任意图片可放大细看；图片来自 Wikimedia Commons / Wellcome Collection，均标注来源与授权。</p>
+      </div>
+      <div class="atlas-grid" id="atlasGrid"></div>
+      <div class="panel" style="margin-top:16px">
+        <h2>图片来源与授权</h2>
+        <p class="lead">大部分图片为 Wellcome Collection 藏品，经 Wikimedia Commons 以 CC BY 4.0 发布；明代针灸铜人照片由 Gary Todd 拍摄，为 CC0。图片仅作学习参考，不作为定位的唯一依据。</p>
+        <p style="font-size:12.5px;color:var(--ink2)">每张图谱卡片下方均有「原图」链接，可跳转到 Wikimedia Commons 文件页查看完整署名、来源与许可条款。</p>
+      </div>
+    </section>
+
+    <section id="view-symptoms" hidden>
+      <div class="panel">
+        <h2>常见不适 · 配穴速查</h2>
+        <p class="lead">按不适选择穴位组合，点击穴位名查看具体定位与按摩方法。保健调理不能替代诊断，症状持续或加重请及时就医。</p>
+        <div class="filters" id="symFilter" style="margin-top:0"></div>
+      </div>
+      <div class="symgrid" id="symGrid"></div>
+    </section>
+
+    <section id="view-guide" hidden>
+      <div class="panel">
+        <h2>先学会「寸」：手指同身寸</h2>
+        <p class="lead">穴位描述里的「寸」不是固定长度，而是以自己手指为尺，个体差异已被自动计入。</p>
+        <div class="cun">
+          <figure>
+            <svg width="140" height="112" viewBox="0 0 140 112">
+              <rect x="30" y="16" width="76" height="80" rx="26" fill="#e8e2d4" stroke="#cdc4b0"/>
+              <path d="M42 78 h44" stroke="#a8453a" stroke-width="2.5"/>
+              <path d="M42 72 v12 M86 72 v12" stroke="#a8453a" stroke-width="2"/>
+              <text x="64" y="99" font-size="12" fill="#a8453a">1 寸</text>
+            </svg>
+            <figcaption>拇指同身寸：拇指指关节横纹宽度</figcaption>
+          </figure>
+          <figure>
+            <svg width="140" height="112" viewBox="0 0 140 112">
+              <path d="M56 96 V40 Q56 22 70 22 Q84 22 84 40 V96" fill="#e8e2d4" stroke="#cdc4b0" stroke-width="1.5"/>
+              <path d="M58 50 h24 M58 61 h24" stroke="#a8453a" stroke-width="2.2"/>
+              <path d="M58 50 v11 M82 50 v11" stroke="#a8453a" stroke-width="1.6"/>
+              <text x="60" y="108" font-size="12" fill="#a8453a">1 寸</text>
+            </svg>
+            <figcaption>中指同身寸：中指中节两横纹间距</figcaption>
+          </figure>
+          <figure>
+            <svg width="140" height="112" viewBox="0 0 140 112">
+              <path d="M36 92 V44 Q36 30 48 30 h44 Q104 30 104 44 V92 Z" fill="#e8e2d4" stroke="#cdc4b0"/>
+              <path d="M36 62 h68" stroke="#a8453a" stroke-width="2.2"/>
+              <path d="M36 56 v12 M104 56 v12" stroke="#a8453a" stroke-width="1.6"/>
+              <text x="60" y="108" font-size="12" fill="#a8453a">3 寸</text>
+            </svg>
+            <figcaption>横指同身寸：食中无名小指并拢，中节横纹处宽度</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>常用骨度分寸</h2>
+        <p class="lead">没有明显骨性标志时，用身体其他部位的固定比例折算取穴。</p>
+        <table>
+          <tbody>
+            <tr><td>前发际 → 后发际</td><td>12 寸（印堂至前发际 3 寸）</td></tr>
+            <tr><td>两乳头之间</td><td>8 寸</td></tr>
+            <tr><td>胸剑联合（胸骨下端）→ 脐中</td><td>8 寸</td></tr>
+            <tr><td>脐中 → 耻骨联合上缘</td><td>5 寸</td></tr>
+            <tr><td>腋前纹头 → 肘横纹</td><td>9 寸</td></tr>
+            <tr><td>肘横纹 → 腕横纹</td><td>12 寸</td></tr>
+            <tr><td>臀横纹 → 膝中</td><td>14 寸</td></tr>
+            <tr><td>膝中 → 外踝尖</td><td>16 寸</td></tr>
+            <tr><td>胫骨内侧髁下缘 → 内踝尖</td><td>13 寸</td></tr>
+            <tr><td>外踝尖 → 足底</td><td>3 寸</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>常用按摩手法</h2>
+        <p class="lead">保健按揉以「酸、麻、胀、重」的得气感为宜，不要追求越痛越好。</p>
+        <div class="guide-grid">
+          <div class="gcard"><h3>按法</h3><p>指腹或掌根垂直向下逐渐加压，停留数秒后缓缓放松。适合大多数穴位。</p></div>
+          <div class="gcard"><h3>揉法</h3><p>指腹或大鱼际贴住皮肤做小幅环旋揉动，带动皮下组织，温和深透。</p></div>
+          <div class="gcard"><h3>点法</h3><p>拇指端或指关节集中用力点按，刺激较强，时间宜短，老人儿童慎用。</p></div>
+          <div class="gcard"><h3>拿捏</h3><p>拇指与其余四指相对用力提捏肌肉，适合颈项、肩背与四肢丰厚处。</p></div>
+          <div class="gcard"><h3>推法 / 摩法</h3><p>指掌沿直线推动或以掌心在腹部做环形摩动，顺时针推按有助排便。</p></div>
+          <div class="gcard"><h3>擦法 / 叩法</h3><p>手掌紧贴皮肤快速往返至透热；或指尖、空心掌轻快叩击，如叩百会、拍腰背。</p></div>
+        </div>
+      </div>
+
+      <div class="safety">
+        <h2>安全须知（务必先看）</h2>
+        <ul>
+          <li>本工具仅供日常保健参考，<b>不能替代医生诊断与治疗</b>。穴位主治源自中医传统理论，具体病症请就医。</li>
+          <li>出现急性胸痛、剧烈腹痛、呼吸困难、意识不清、外伤骨折、高热不退等情况，立即就医，不要靠按摩拖延。</li>
+          <li><b>孕妇禁按：</b>合谷、三阴交、肩井、昆仑、至阴、次髎、关元等；孕期任何穴位操作前请先咨询医生。</li>
+          <li>局部皮肤破损、溃疡、感染、烫伤、严重静脉曲张、出血倾向、骨折及肿瘤局部禁按；严重骨质疏松者慎按。</li>
+          <li>未控制的高血压、不稳定心绞痛、严重心律失常等，按摩可能诱发波动，须先由医生评估。</li>
+          <li>饭后半小时内、空腹、醉酒、大汗后、极度疲劳时不宜使用重手法；老人和儿童力度减半。</li>
+          <li>每个穴位一般按揉 1–3 分钟，单侧不超过 3–5 分钟；出现剧痛、头晕、心慌应立即停止。</li>
+          <li>穴位定位存在个体差异，以骨性标志与同身寸为准；图示为示意，不作精确定位依据。</li>
+          <li>艾灸、针刺、点刺放血、拔罐等操作须由具备资质的人员进行，请勿自行模仿。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>定位表述参考国家标准《腧穴名称与定位》GB/T 12346—2021 及规划教材《经络腧穴学》通行内容整理。<br>数据仅供学习保健参考，身体不适请咨询专业医师。</footer>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="穴位详情">
+  <button class="close" id="drawerClose" type="button" aria-label="关闭">×</button>
+  <div id="drawerContent"></div>
+</aside>
+<div class="zoomlay" id="zoomlay" role="dialog" aria-label="图片放大查看">
+  <button class="x" id="zoomClose" type="button" aria-label="关闭">×</button>
+  <img id="zoomImg" src="" alt="放大图片">
+  <div class="cap" id="zoomCap"></div>
+</div>
+
+<script>
+/* ============ 基础数据 ============ */
+const MERIDIANS = [
+{id:'LU',name:'手太阴肺经',abbr:'LU',cat:'手三阴 · 肺',flow:'起于中焦（胃脘部），向下联络大肠，回绕胃上口，穿过膈肌归入肺脏；从肺系（气管、喉咙）横出腋下（中府），沿上臂内侧前缘下行，过肘（尺泽）、前臂（列缺），到腕部（太渊），沿大鱼际（鱼际）出于拇指桡侧端（少商）。另一支从腕后分出，走向食指桡侧端，与手阳明大肠经相接。',treat:'咳嗽、气喘、胸闷、咽喉肿痛、鼻塞、皮毛疾患，以及经脉循行部位的疼痛与麻木。'},
+{id:'LI',name:'手阳明大肠经',abbr:'LI',cat:'手三阳 · 大肠',flow:'起于食指桡侧端（商阳），沿食指桡侧上行，经过第 1、2 掌骨之间（合谷），沿前臂外侧前缘上行至肘（曲池），再沿上臂外侧前缘至肩（肩髃），向上到颈部，经颊部入下齿，回绕至上唇，交会于鼻翼旁（迎香），与足阳明胃经相接。',treat:'腹痛、腹泻、便秘、齿痛、咽喉肿痛、鼻塞鼻衄、发热，以及上肢外侧前缘疼痛、麻木。'},
+{id:'ST',name:'足阳明胃经',abbr:'ST',cat:'足三阳 · 胃',flow:'起于鼻翼旁（迎香），挟鼻上行交会于鼻根，入目内眦；向下沿鼻外侧（承泣、四白）入上齿，环口唇（地仓），交会于承浆；再沿下颌角（颊车）上行耳前，至额角（头维）。主干从缺盆下行，沿胸腹前正中线旁开 2 寸（天枢）至腹股沟，沿大腿外侧前缘至膝（犊鼻），再沿胫骨前外侧（足三里、丰隆）下行至足背（解溪、内庭），出于第 2 趾外侧端，与足太阴脾经相接。',treat:'胃痛、呕吐、腹胀、腹泻、食欲不振、口臭、齿痛、鼻出血、咽喉肿痛、发热，以及头面、胸腹和下肢前外侧疼痛。'},
+{id:'SP',name:'足太阴脾经',abbr:'SP',cat:'足三阴 · 脾',flow:'起于足大趾内侧端（隐白），沿足内侧赤白肉际上行，过内踝前，沿小腿内侧（三阴交、阴陵泉）上行，沿大腿内侧入腹，属脾、络胃；上行穿膈，沿食道两旁连于舌根，散于舌下。另一支从胃上行注心中，与手少阴心经相接。',treat:'腹胀、腹泻、食欲不振、水肿、月经不调、痛经、带下、倦怠乏力，以及下肢内侧疼痛。'},
+{id:'HT',name:'手少阴心经',abbr:'HT',cat:'手三阴 · 心',flow:'起于心中，出属心系，向下穿膈联络小肠；支脉从心系上行至咽喉，连于目系。主干从心系退回至肺，从腋下（极泉）出，沿上臂内侧后缘下行，经肘（少海）、前臂（通里、神门）入掌，沿小指桡侧出于末端（少冲），与手太阳小肠经相接。',treat:'心痛、心悸、失眠、健忘、烦躁、口舌生疮、目黄、胁痛，以及上臂内侧后缘疼痛。'},
+{id:'SI',name:'手太阳小肠经',abbr:'SI',cat:'手三阳 · 小肠',flow:'起于小指尺侧端（少泽），沿手背尺侧上行，过腕（后溪）、前臂外侧后缘（支正），经肘（小海），沿上臂外侧后缘至肩（肩贞），绕肩胛（天宗），交会于大椎，上行颈侧上颊，至目外眦，再入耳中（听宫）。支脉从颊部上行至目眶下，与足太阳膀胱经相接。',treat:'腹痛、腹泻、小便不利、发热恶寒、目黄、颊肿、咽喉肿痛、耳聋目翳，以及肩背和上肢外侧后缘疼痛。'},
+{id:'BL',name:'足太阳膀胱经',abbr:'BL',cat:'足三阳 · 膀胱',flow:'起于目内眦（睛明），上行额部交会于头顶（百会）；支脉从头顶分出至耳上角。主干从头顶下行至枕部（天柱），沿脊柱两旁（旁开 1.5 寸与 3 寸两线）下行至腰部（肾俞、大肠俞），入胸腔联络肺、心。另一支从腰部下行沿脊柱旁至臀，沿大腿后侧至腘窝（委中），再沿小腿后侧（承山），出外踝后（昆仑），沿足外侧至小趾外侧端（至阴），与足少阴肾经相接。',treat:'头项痛、目痛、鼻塞流涕、背腰骶疼痛、下肢后侧疼痛麻木，以及肺、心、肝、胆、脾、胃、肾、大肠、膀胱等脏腑相关病症（背俞穴）。'},
+{id:'KI',name:'足少阴肾经',abbr:'KI',cat:'足三阴 · 肾',flow:'起于足小趾下，斜行至足心（涌泉），沿足内侧过内踝后（太溪），沿小腿内侧后缘（复溜）上行，至腘窝内侧，再沿大腿内侧后缘上行至脊柱，属肾、络膀胱；主干从肾上行穿肝和膈入肺，沿喉咙连于舌根。支脉从肺分出联络心，注入胸中，与手厥阴心包经相接。',treat:'水肿、小便不利、遗尿、遗精、月经不调、腰膝酸软、耳鸣耳聋、咽喉肿痛、失眠、咳嗽气喘，以及足底与下肢内侧后缘疼痛。'},
+{id:'PC',name:'手厥阴心包经',abbr:'PC',cat:'手三阴 · 心包',flow:'起于胸中，出属心包络，向下穿膈依次联络上、中、下三焦。支脉从胸中分出至腋下（天池），沿上臂内侧中线（曲泽）下行，经前臂（内关、大陵）入掌中（劳宫），沿中指桡侧出于末端（中冲）。另一支从掌中分出，沿无名指尺侧至指端，与手少阳三焦经相接。',treat:'心悸、胸闷胸痛、心烦失眠、癫狂、胃痛呕吐、呃逆，以及手臂内侧疼痛麻木。'},
+{id:'TE',name:'手少阳三焦经',abbr:'TE',cat:'手三阳 · 三焦',flow:'起于无名指尺侧端（关冲），沿手背第 4、5 掌骨间（中渚）上行，过腕（外关），沿前臂外侧中线（支沟）上行至肘，沿上臂外侧中线至肩（肩髎），上行至颈（翳风），绕耳后、沿耳上至额角（丝竹空），再下行至目外眦，与足少阳胆经相接。支脉从耳后入耳中、出走耳前。',treat:'耳鸣耳聋、目赤肿痛、咽喉肿痛、发热、胸胁胀痛、便秘、小便不利，以及上肢外侧中线疼痛。'},
+{id:'GB',name:'足少阳胆经',abbr:'GB',cat:'足三阳 · 胆',flow:'起于目外眦（瞳子髎），上行额角，下行耳后，沿颈侧至肩（肩井）入缺盆。支脉从耳后入耳中、出走耳前；另一支从目外眦分出，下颊车、沿颈入缺盆，下行胸中穿膈，络肝属胆，沿胁肋下行绕生殖器，横入髀厌（环跳）。主干从缺盆下行，沿胁肋与支脉会合，再沿大腿外侧（风市）至膝外侧（阳陵泉），沿小腿外侧（光明、悬钟）至外踝前（丘墟），沿足背至第 4 趾外侧端（足临泣）。',treat:'口苦、目眩、头痛、耳鸣耳聋、胁肋胀痛、月经不调、下肢外侧疼痛麻木，以及肝胆相关不适。'},
+{id:'LR',name:'足厥阴肝经',abbr:'LR',cat:'足三阴 · 肝',flow:'起于足大趾爪甲后丛毛处（大敦），沿足背内侧上行（行间、太冲），过内踝前，沿小腿内侧（蠡沟）上行至膝内侧（曲泉），沿大腿内侧上行，环绕生殖器抵达小腹，挟胃两旁属肝、络胆；上行穿膈散布于胁肋（章门、期门），沿咽喉连于目系，上至额部与督脉交会于头顶（百会）。支脉从目系分出，下行颊里环绕口唇。',treat:'头痛眩晕、目赤肿痛、胁肋胀痛、脘腹胀满、月经不调、痛经带下、遗尿疝气，以及下肢内侧疼痛。'},
+{id:'CV',name:'任脉',abbr:'CV',cat:'奇经 · 前正中线',flow:'起于会阴，沿腹部和胸部正中线上行，经过关元、气海、神阙、中脘，至咽喉（天突、廉泉），环绕口唇，上行至目眶下，与督脉、胃经相接。任脉总领诸阴，主胞胎。',treat:'泌尿生殖系统病症、脾胃肠腑病症、胸腹部病症及咽喉头面病症；常用于元气亏虚与妇科调理。'},
+{id:'GV',name:'督脉',abbr:'GV',cat:'奇经 · 后正中线',flow:'起于会阴，向后至尾骨下方（长强），沿脊柱后正中线上行，经命门、大椎至后颈（风府），上行头顶（百会），沿前额正中下行至鼻（水沟），止于上唇系带处（龈交）。督脉总督诸阳。',treat:'脊柱强痛、头项疼痛、眩晕、失眠、癫狂、痔疮脱肛，以及阳气虚衰相关病症。'},
+{id:'EX',name:'经外奇穴',abbr:'EX',cat:'经验有效穴',flow:'不属于十四经脉，但位置固定、对特定症状有较好经验的穴位。多分布于头面、手足与关节附近，常作为特效配穴使用。',treat:'多用于头痛、失眠、落枕、手指麻木、膝痛、高热昏迷等对症处理，常与经穴配合使用。'}
+];
+
+const POINTS=[];
+function P(code,name,py,mer,area,loc,quick,effect,massage,caution,tags){
+  POINTS.push({c:code,n:name,py:py,m:mer,a:area,l:loc,q:quick,e:effect,g:massage,w:caution||'',t:tags||''});
+}
+/* 手太阴肺经 */
+P('LU1','中府','zhongfu','LU','胸腹','胸部，横平第 1 肋间隙，锁骨下窝外侧，前正中线旁开 6 寸。','正立，锁骨外端下方凹陷直下约 1 寸，距前正中线约 6 寸。','咳嗽、气喘、胸痛、肩背痛。','指腹按揉 1–2 分钟，配合缓慢深呼吸。','','咳嗽,气喘,胸闷');
+P('LU5','尺泽','chize','LU','上肢','肘区，肘横纹上，肱二头肌腱桡侧缘凹陷中。','屈肘，肘横纹上靠拇指一侧筋的外侧凹陷。','咳嗽、气喘、咽喉肿痛、肘臂疼痛、急性吐泻。','拇指按揉或屈指轻弹拨 1–2 分钟。','','咳嗽,咽喉肿痛,肘痛');
+P('LU7','列缺','lieque','LU','上肢','前臂，腕掌侧远端横纹上 1.5 寸，拇短伸肌腱与拇长展肌腱之间。','两手虎口交叉，一手食指按在另一手桡骨茎突上，指尖下凹陷处。','感冒、头痛、项强、咳嗽、咽喉肿痛、腕部疼痛。','拇指按揉，同时缓慢转动手腕。','','感冒,头痛,咳嗽,落枕');
+P('LU9','太渊','taiyuan','LU','上肢','腕掌侧远端横纹桡侧，桡动脉搏动处。','腕横纹靠拇指侧，摸到动脉跳动的凹陷。','咳嗽、气喘、胸痛、腕臂痛。','用指腹轻揉 1 分钟。','局部有桡动脉，勿用力掐压。','咳嗽,气喘,腕痛');
+P('LU10','鱼际','yuji','LU','手','掌区，横平第 1 掌指关节后，第 1 掌骨桡侧中点赤白肉际处。','手掌大鱼际中点，拇指按之酸胀处。','咳嗽、咽痛、发热、手掌热痛。','拇指按揉 1–2 分钟。','','咽痛,咳嗽,发热');
+P('LU11','少商','shaoshang','LU','手','手指，拇指末节桡侧，指甲角旁 0.1 寸。','拇指指甲外侧角旁开约 1 毫米。','咽喉肿痛、发热、咳嗽、鼻出血、昏迷。','用拇指指甲轻掐按揉。','传统点刺放血须由医师操作，勿自行模仿。','咽喉肿痛,发热');
+/* 手阳明大肠经 */
+P('LI1','商阳','shangyang','LI','手','手指，食指末节桡侧，指甲角旁 0.1 寸。','食指靠拇指一侧指甲角旁。','咽喉肿痛、齿痛、发热、昏迷。','拇指与食指相对掐按。','','咽喉肿痛,发热');
+P('LI4','合谷','hegu','LI','手','手背，第 1、2 掌骨间，当第 2 掌骨桡侧的中点处。','一手拇指指关节横纹放在另一手拇食指间指蹼缘上，拇指尖所指处；或并拢拇食指，虎口肌肉隆起最高处。','头痛、齿痛、目赤肿痛、咽喉肿痛、鼻塞鼻衄、发热无汗或多汗、痛经、滞产；面口疾患要穴。','对侧拇指垂直按揉 1–3 分钟，力度以酸胀为度。','孕妇禁按；空腹、大汗、极度虚弱时慎用。','头痛,牙痛,咽喉肿痛,感冒,鼻塞,痛经');
+P('LI5','阳溪','yangxi','LI','上肢','腕背侧远端横纹桡侧，桡骨茎突与拇短伸肌腱之间的凹陷中（鼻烟窝）。','翘起拇指，腕背靠近拇指侧的三角形凹陷。','头痛、目赤、耳鸣、腕背肿痛。','拇指按揉 1 分钟。','','腕痛,头痛');
+P('LI11','曲池','quchi','LI','上肢','肘区，尺泽与肱骨外上髁连线的中点处。','屈肘成直角，肘横纹外侧端与肘尖连线中点凹陷。','发热、咽喉肿痛、上肢疼痛麻木、皮肤瘙痒、腹痛吐泻。','拇指按揉 1–2 分钟。','','发热,皮肤瘙痒,肘痛,手臂麻木');
+P('LI15','肩髃','jianyu','LI','肩背','肩峰外侧缘前端与肱骨大结节两骨之间的凹陷中。','上肢外展，肩头出现两个凹陷，前方凹陷即是。','肩臂疼痛、上肢不遂、肩周炎。','对侧拇指按揉或拿捏 1–2 分钟。','','肩颈酸痛,落枕,手臂麻木');
+P('LI20','迎香','yingxiang','LI','头面','面部，鼻翼外缘中点旁，鼻唇沟中。','鼻翼外缘中点旁开约 0.5 寸的鼻唇沟里。','鼻塞、鼻炎、鼻出血、嗅觉减退、口眼歪斜。','食指指腹按揉 1–2 分钟，可沿鼻翼上下推擦。','','鼻塞,鼻炎,感冒');
+/* 足阳明胃经 */
+P('ST1','承泣','chengqi','ST','头面','面部，眼球与眶下缘之间，瞳孔直下。','正视前方，瞳孔直下、眶下缘与眼球之间。','目赤肿痛、迎风流泪、近视、口眼歪斜。','闭合眼睑后以指腹轻按眼眶内侧；日常保健建议改按四白。','切勿重压眼球；眼部急性炎症请就医。','眼疲劳,目赤');
+P('ST2','四白','sibai','ST','头面','面部，眶下孔凹陷处，瞳孔直下 1 寸。','瞳孔直下，颧骨上方的小凹陷。','目赤痛、眼睑跳动、面痛、口眼歪斜。','指腹轻按揉 1 分钟。','','眼疲劳,面神经麻痹');
+P('ST6','颊车','jiache','ST','头面','面部，下颌角前上方约 1 横指，咬肌隆起处。','咬紧牙关，咬肌隆起最高点。','齿痛、牙关紧闭、口眼歪斜、腮部肿痛。','指腹按揉，或大鱼际在局部揉动。','','牙痛,面神经麻痹');
+P('ST8','头维','touwei','ST','头面','头部，额角发际直上 0.5 寸，头正中线旁开 4.5 寸。','额角发际稍上方。','头痛、目眩、眼痛、迎风流泪。','双手中指按揉 1–2 分钟。','','头痛,眩晕');
+P('ST25','天枢','tianshu','ST','胸腹','腹部，横平脐中，前正中线旁开 2 寸。','肚脐旁开约三横指。','腹胀、腹泻、便秘、腹痛、月经不调。','掌根或指腹环形按揉，顺时针有助排便。','急腹症、妊娠期禁按。','腹泻,便秘,腹胀,胃痛');
+P('ST36','足三里','zusanli','ST','下肢','小腿外侧，犊鼻下 3 寸，胫骨前嵴外一横指（中指）。','膝盖外侧凹陷（外膝眼）下四横指，胫骨前缘外一横指处。','胃痛、腹胀、腹泻、便秘、食欲不振、呕吐、乏力、失眠、膝腿酸痛；传统保健要穴。','拇指按揉 1–3 分钟，以酸胀为度；也可温和艾灸。','','胃痛,腹胀,腹泻,便秘,疲劳乏力,手脚冰凉,膝痛');
+P('ST40','丰隆','fenglong','ST','下肢','小腿外侧，外踝尖上 8 寸，胫骨前肌外侧缘。','外踝尖与膝横纹连线中点，胫骨前缘外约两横指。','咳嗽痰多、头痛眩晕、便秘、下肢麻木。','拇指按揉 1–2 分钟。','','咳嗽,眩晕,便秘');
+P('ST41','解溪','jiexi','ST','足部','踝部，踝关节前面中央凹陷中，拇长伸肌腱与趾长伸肌腱之间。','踝关节前方正中两条筋之间凹陷。','踝关节疼痛、足背肿痛、头痛、腹胀。','拇指按揉 1 分钟。','','踝痛,头痛');
+P('ST44','内庭','neiting','ST','足部','足背，第 2、3 趾间，趾蹼缘后方赤白肉际处。','足背第 2、3 趾之间的趾蹼后方。','齿痛、咽喉痛、口臭、腹胀、腹泻、发热、足背痛。','拇指掐按 1 分钟。','','牙痛,口舌生疮,胃痛,咽痛');
+/* 足太阴脾经 */
+P('SP1','隐白','yinbai','SP','足部','足趾，大趾末节内侧，趾甲角旁 0.1 寸。','大脚趾靠身体内侧的指甲角旁。','月经过多、便血、尿血、腹胀、多梦易惊。','指腹轻掐按揉；传统多用艾灸止血。','','月经不调,失眠');
+P('SP4','公孙','gongsun','SP','足部','足内侧缘，第 1 跖骨基底部的前下方赤白肉际处。','足内侧，大脚趾根部往足跟方向约一横指的赤白肉际。','胃痛、呕吐、腹痛、腹泻、痢疾、月经不调。','拇指按揉 1–2 分钟。','','胃痛,腹泻,腹胀,恶心');
+P('SP6','三阴交','sanyinjiao','SP','下肢','小腿内侧，内踝尖上 3 寸，胫骨内侧缘后际。','内踝尖上四横指，胫骨后缘凹陷处。','月经不调、痛经、带下、遗尿、失眠、脾胃虚弱、下肢内侧疼痛。','双手拇指按揉 3–5 分钟，以酸胀为度。','孕妇禁按（有催产、滑胎风险）。','痛经,月经不调,失眠,水肿,尿频');
+P('SP9','阴陵泉','yinlingquan','SP','下肢','小腿内侧，胫骨内侧髁下缘与胫骨内侧缘之间的凹陷中。','沿胫骨内侧由下往上推，至膝下方凹陷处。','腹胀、腹泻、水肿、小便不利、黄疸、膝痛。','拇指按揉或点按 1–2 分钟。','','水肿,腹泻,膝痛');
+P('SP10','血海','xuehai','SP','下肢','股前区，髌底内侧端上 2 寸，股内侧肌隆起处。','屈膝，掌心按在髌骨上，拇指在内、四指在外，拇指尖所指处。','月经不调、痛经、闭经、皮肤瘙痒、湿疹、膝内侧痛。','拇指按揉 1–2 分钟。','孕妇慎用。','痛经,月经不调,皮肤瘙痒,膝痛');
+P('SP15','大横','daheng','SP','胸腹','腹部，脐中旁开 4 寸。','肚脐旁开约五横指。','腹痛、腹胀、腹泻、便秘。','指腹环形按揉 1–2 分钟。','急腹症禁按。','腹胀,腹泻,便秘');
+/* 手少阴心经 */
+P('HT1','极泉','jiquan','HT','胸腹','腋区，腋窝顶点，腋动脉搏动处。','腋窝正中，手臂自然下垂时腋顶凹陷。','心痛、心悸、胸闷、肩臂疼痛、腋下肿。','用对侧中指轻按揉，勿重压。','局部有腋动脉，禁止用力掐压。','心悸,胸闷,手臂麻木');
+P('HT3','少海','shaohai','HT','上肢','肘前区，横平肘横纹，肱骨内上髁前缘。','屈肘，肘横纹内侧端凹陷处。','心痛、肘臂麻痛、手颤、项痛、齿痛。','拇指按揉 1–2 分钟。','','肘痛,心悸,手臂麻木');
+P('HT5','通里','tongli','HT','上肢','前臂前区，腕掌侧远端横纹上 1 寸，尺侧腕屈肌腱的桡侧缘。','腕横纹靠小指侧向上约一横指，筋的内侧凹陷。','心悸、失眠、健忘、腕臂痛、咽喉肿痛。','拇指按揉 1–2 分钟。','','失眠,心悸');
+P('HT7','神门','shenmen','HT','上肢','腕部，腕掌侧横纹尺侧端，尺侧腕屈肌腱的桡侧凹陷处。','手腕横纹靠小指一侧，摸到一条筋，其内侧凹陷处。','失眠、多梦、心悸、健忘、心烦、胸痛、腕痛。','拇指按揉 1–2 分钟，睡前按揉有助安神。','','失眠,心悸,焦虑');
+P('HT9','少冲','shaochong','HT','手','手指，小指末节桡侧，指甲角旁 0.1 寸。','小指靠无名指一侧指甲角旁。','心悸、胸痛、发热、咽喉肿痛、昏迷。','拇指指甲轻掐按揉。','','心悸,咽喉肿痛');
+/* 手太阳小肠经 */
+P('SI1','少泽','shaoze','SI','手','手指，小指末节尺侧，指甲角旁 0.1 寸。','小指外侧指甲角旁。','头痛、目翳、咽喉肿痛、乳汁不足、发热。','拇指与食指相对掐按。','','头痛,咽痛');
+P('SI3','后溪','houxi','SI','手','手内侧，第 5 掌指关节尺侧近端赤白肉际凹陷中。','握拳，小指侧掌指关节后方横纹头隆起处。','头项强痛、落枕、腰背痛、耳聋、目眩、手指麻木。','拇指按揉，同时缓慢转动头颈或腰部。','','落枕,腰痛,颈肩酸痛,手臂麻木');
+P('SI8','小海','xiaohai','SI','上肢','肘后区，肱骨内上髁与尺骨鹰嘴之间的凹陷中。','屈肘，肘尖与内侧骨突之间的凹陷。','肘臂疼痛麻木、头痛、项强。','拇指按揉 1 分钟。','尺神经经过，避免重压。','肘痛,手臂麻木');
+P('SI11','天宗','tianzong','SI','肩背','肩胛冈中点与肩胛骨下角连线上 1/3 与下 2/3 交点的凹陷中。','肩胛骨中央最明显的凹陷，按压酸胀明显。','肩背疼痛、肩周炎、落枕、气喘、乳房胀痛。','对侧手绕肩按揉，或靠墙用球形物顶压。','','肩颈酸痛,落枕');
+P('SI19','听宫','tinggong','SI','头面','面部，耳屏前，下颌骨髁状突的后方，张口时呈凹陷处。','张口，耳屏前方出现的凹陷。','耳鸣、耳聋、中耳炎、齿痛。','食指按揉，配合张口闭口动作。','','耳鸣');
+/* 足太阳膀胱经 */
+P('BL1','睛明','jingming','BL','头面','面部，目内眦内上方眶内侧壁凹陷中。','内眼角稍上方靠近鼻梁骨的凹陷。','目赤肿痛、迎风流泪、近视、夜盲。','闭眼后用指腹轻按眼眶内侧，勿压眼球。','严禁重按眼球；眼部急性感染请就医。','眼疲劳,目赤');
+P('BL2','攒竹','cuanzhu','BL','头面','面部，眉头凹陷中，额切迹处。','眉头内侧端的小凹陷。','头痛、眉棱骨痛、眼睑跳动、目赤肿痛、打呃。','双手拇指按揉眉头 1–2 分钟，可缓解眼疲劳。','','头痛,眼疲劳');
+P('BL10','天柱','tianzhu','BL','颈项','颈后区，横平第 2 颈椎棘突上际，斜方肌外缘凹陷中。','后颈两条大筋外侧、发际内的凹陷。','头项强痛、颈肩酸痛、鼻塞、目眩、失眠。','双手拇指同时按揉 1–2 分钟。','','落枕,颈肩酸痛,头痛');
+P('BL13','肺俞','feishu','BL','肩背','脊柱区，第 3 胸椎棘突下，后正中线旁开 1.5 寸。','大椎下方第 3 个骨节下，旁开约两横指。','咳嗽、气喘、发热、盗汗、鼻塞、皮肤瘙痒。','请人用拇指按揉，或靠墙顶压 1–2 分钟。','','咳嗽,气喘,皮肤瘙痒,感冒');
+P('BL15','心俞','xinshu','BL','肩背','脊柱区，第 5 胸椎棘突下，后正中线旁开 1.5 寸。','大椎下方第 5 个骨节下，旁开约两横指。','心痛、心悸、失眠、健忘、烦躁、盗汗。','拇指按揉或靠墙顶压 1–2 分钟。','','失眠,心悸,焦虑');
+P('BL18','肝俞','ganshu','BL','肩背','脊柱区，第 9 胸椎棘突下，后正中线旁开 1.5 寸。','肩胛骨下角水平附近的棘突下，旁开约两横指。','胁痛、目赤、眩晕、黄疸、失眠、脊背痛。','拇指按揉 1–2 分钟。','','头痛,眩晕,失眠');
+P('BL20','脾俞','pishu','BL','肩背','脊柱区，第 11 胸椎棘突下，后正中线旁开 1.5 寸。','第 11 胸椎棘突下旁开约两横指。','腹胀、腹泻、食欲不振、水肿、乏力、便血。','拇指按揉或温和艾灸。','','胃痛,腹胀,腹泻,疲劳乏力,水肿');
+P('BL21','胃俞','weishu','BL','肩背','脊柱区，第 12 胸椎棘突下，后正中线旁开 1.5 寸。','第 12 胸椎棘突下旁开约两横指。','胃痛、腹胀、呕吐、腹泻、食欲不振。','拇指按揉 1–2 分钟。','','胃痛,腹胀,恶心');
+P('BL23','肾俞','shenshu','BL','腰骶','脊柱区，第 2 腰椎棘突下，后正中线旁开 1.5 寸。','与肚脐大致相平的腰椎棘突下，旁开约两横指。','腰痛、腰膝酸软、耳鸣、遗尿、遗精、月经不调、水肿。','双手握拳用指关节按揉，或搓热后温熨腰部。','','腰痛,尿频,手脚冰凉,疲劳乏力,水肿');
+P('BL25','大肠俞','dachangshu','BL','腰骶','脊柱区，第 4 腰椎棘突下，后正中线旁开 1.5 寸。','腰眼附近，约与髂嵴最高点相平的棘突下旁开两横指。','腰痛、腹胀、腹泻、便秘、痔疮。','拇指按揉 1–2 分钟。','','腰痛,便秘,腹泻,痔疮');
+P('BL32','次髎','ciliao','BL','腰骶','骶区，第 2 骶后孔中。','臀部上方骶骨处，髂后上棘下方约一横指的小凹陷。','痛经、月经不调、小便不利、腰骶痛、便秘。','拇指按揉 1–2 分钟。','孕妇禁按。','痛经,月经不调,腰痛');
+P('BL40','委中','weizhong','BL','下肢','膝后区，腘横纹中点。','膝盖后方横纹正中点。','腰背痛、下肢痿痹、膝关节痛、腹痛吐泻、皮肤瘙痒。','拇指按揉 1–2 分钟；古语「腰背委中求」。','腘窝血管神经丰富，避免暴力重压。','腰痛,膝痛,皮肤瘙痒');
+P('BL57','承山','chengshan','BL','下肢','小腿后区，腓肠肌两肌腹之间凹陷的顶端处。','踮起脚尖，小腿后侧肌肉下缘出现人字纹的顶点。','腰腿痛、小腿抽筋、痔疮、便秘、足跟痛。','拇指按揉或拿捏 1–2 分钟。','','腰痛,腿脚抽筋,痔疮');
+P('BL60','昆仑','kunlun','BL','足部','踝区，外踝尖与跟腱之间的凹陷中。','外踝尖与后方大筋之间的凹陷。','头痛、项强、腰骶痛、踝关节痛。','拇指按揉 1 分钟。','孕妇禁用；此处紧邻跟腱与血管。','腰痛,踝痛,头痛');
+P('BL67','至阴','zhiyin','BL','足部','足趾，小趾末节外侧，趾甲角旁 0.1 寸。','小脚趾外侧指甲角旁。','头痛、目痛、鼻塞、足趾麻木；传统用于胎位不正。','指腹轻掐按揉。','矫正胎位必须由医师操作；孕妇勿自行刺激。','头痛,鼻塞');
+/* 足少阴肾经 */
+P('KI1','涌泉','yongquan','KI','足部','足底，屈足卷趾时足心最凹陷中，约当足底第 2、3 趾蹼缘与足跟连线的前 1/3 与后 2/3 交点。','蜷起脚趾，足底前部出现的凹陷处。','头痛、眩晕、失眠、咽喉肿痛、便秘、小便不利、足心热。','搓热手心摩擦足心，或拇指按揉 3–5 分钟；睡前搓涌泉有助入睡。','','失眠,头痛,眩晕,手脚冰凉,疲劳乏力');
+P('KI3','太溪','taixi','KI','足部','踝区，内踝尖与跟腱之间的凹陷中。','内踝尖与后方跟腱之间的凹陷，按之有酸胀感。','头痛、眩晕、耳鸣、失眠、腰膝酸软、遗尿、月经不调、咳嗽、便秘。','拇指按揉 1–2 分钟。','','腰痛,耳鸣,失眠,眩晕,尿频');
+P('KI6','照海','zhaohai','KI','足部','踝区，内踝尖下 1 寸，内踝下缘边际凹陷中。','内踝尖正下方约一横指的凹陷。','咽喉肿痛、失眠、月经不调、小便不利、足跟痛。','拇指按揉 1 分钟。','','咽痛,失眠,月经不调');
+P('KI7','复溜','fuliu','KI','下肢','小腿内侧，内踝尖上 2 寸，跟腱前缘。','内踝尖上约三横指，跟腱前方的凹陷。','水肿、汗多或无汗、腹泻、腰膝酸软、下肢麻木。','拇指按揉 1–2 分钟。','','水肿,手脚冰凉');
+/* 手厥阴心包经 */
+P('PC3','曲泽','quze','PC','上肢','肘前区，肘横纹上，肱二头肌腱的尺侧缘。','屈肘，肘横纹上靠小指一侧筋的内侧。','心痛、心悸、胃痛、呕吐、肘臂痛、发热。','拇指按揉 1–2 分钟。','','心悸,胃痛,恶心');
+P('PC6','内关','neiguan','PC','上肢','前臂掌侧，腕掌侧远端横纹上 2 寸，掌长肌腱与桡侧腕屈肌腱之间。','腕横纹上约三横指，两条筋之间；与外关相对。','心悸、胸闷胸痛、失眠、胃痛、呕吐、呃逆、眩晕、晕车、上肢内侧痛。','拇指按揉 1–3 分钟；也可用按压带持续轻度按压。','急性胸痛须立即就医，不可仅靠按摩拖延。','心悸,焦虑,失眠,恶心,胃痛,胸闷');
+P('PC7','大陵','daling','PC','上肢','腕掌侧远端横纹中点，掌长肌腱与桡侧腕屈肌腱之间。','手腕横纹正中央两筋之间。','心悸、失眠、口臭、胃痛、腕痛、手掌热。','拇指按揉 1 分钟。','','失眠,心悸,口舌生疮');
+P('PC8','劳宫','laogong','PC','手','掌区，横平第 3 掌指关节近端，第 2、3 掌骨之间偏于第 3 掌骨。','握拳，中指指尖所指的掌心处。','心悸、失眠、口舌生疮、手心热、多汗。','拇指按揉，或两手心相对快速搓热。','','口舌生疮,失眠,焦虑');
+P('PC9','中冲','zhongchong','PC','手','手指，中指末端最高点。','中指指尖正中。','心悸、胸闷、发热、中暑、昏迷、舌强不语。','拇指指甲轻掐按揉。','意识不清须立即呼叫急救。','心悸,中暑');
+/* 手少阳三焦经 */
+P('TE1','关冲','guanchong','TE','手','手指，第 4 指末节尺侧，指甲角旁 0.1 寸。','无名指靠小指一侧指甲角旁。','头痛、咽喉肿痛、发热、目赤、耳聋。','拇指与食指掐按。','','咽痛,发热,头痛');
+P('TE3','中渚','zhongzhu','TE','手','手背，第 4、5 掌骨间，第 4 掌指关节近端凹陷中。','手背无名指与小指之间，掌指关节后方凹陷。','耳鸣、耳聋、头痛、咽喉肿痛、手指麻木、肩背痛。','拇指按揉 1–2 分钟。','','耳鸣,头痛,手臂麻木');
+P('TE5','外关','waiguan','TE','上肢','前臂后区，腕背侧远端横纹上 2 寸，尺骨与桡骨间隙中点。','腕背横纹上三横指，两根骨头之间；与内关相对。','发热、感冒、头痛、耳鸣、上肢疼痛、落枕、便秘。','拇指按揉 1–2 分钟。','','感冒,落枕,耳鸣,手臂麻木,发热');
+P('TE6','支沟','zhigou','TE','上肢','前臂后区，腕背侧远端横纹上 3 寸，尺骨与桡骨间隙中点。','腕背横纹上四横指，两骨之间。','便秘、胁肋胀痛、耳鸣、耳聋、呕吐、上肢痛。','拇指按揉，常与天枢配合调理便秘。','','便秘,胁痛');
+P('TE17','翳风','yifeng','TE','颈项','颈部，耳垂后方，乳突下端前方凹陷中。','耳垂后方，摸到骨性突起前方的凹陷。','耳鸣、耳聋、口眼歪斜、牙关紧闭、咽喉肿痛。','食指按揉 1–2 分钟。','','耳鸣,面神经麻痹,咽痛');
+P('TE23','丝竹空','sizhukong','TE','头面','面部，眉梢凹陷中。','眉毛外端凹陷处。','头痛、目赤肿痛、眼睑跳动、偏头痛、面神经麻痹。','中指指腹按揉 1 分钟。','','头痛,偏头痛,眼疲劳');
+/* 足少阳胆经 */
+P('GB1','瞳子髎','tongziliao','GB','头面','面部，目外眦外侧 0.5 寸凹陷中。','外眼角外侧约半横指的凹陷。','头痛、目赤肿痛、迎风流泪、近视、口眼歪斜。','指腹轻按揉 1 分钟。','','眼疲劳,目赤,偏头痛');
+P('GB8','率谷','shuaigu','GB','头面','头部，耳尖直上入发际 1.5 寸。','耳尖直上，入发际约两横指。','偏头痛、眩晕、呕吐、小儿惊风。','拇指按揉，或用五指由前向后梳头。','','偏头痛,眩晕,头痛');
+P('GB20','风池','fengchi','GB','颈项','颈后区，枕骨之下，胸锁乳突肌上端与斜方肌上端之间的凹陷中。','后颈部两条大筋之间的凹陷，大致与耳垂相平。','头痛、眩晕、项强、落枕、感冒、目赤肿痛、耳鸣、失眠。','双手拇指按揉 1–2 分钟，方向朝向鼻尖。','不要按压颈前部或两侧颈动脉；避免过度用力旋转颈部。','头痛,偏头痛,落枕,颈肩酸痛,感冒,眩晕,失眠');
+P('GB21','肩井','jianjing','GB','肩背','肩胛区，第 7 颈椎棘突与肩峰最外侧点连线的中点。','大椎与肩头连线的中点，按压酸胀明显。','肩颈酸痛、落枕、肩周炎、乳房胀痛、滞产。','对侧拇指按揉或拿捏 1 分钟。','孕妇禁按；高血压未控制者避免重手法。','肩颈酸痛,落枕');
+P('GB30','环跳','huantiao','GB','腰骶','臀区，股骨大转子最凸点与骶管裂孔连线的外 1/3 与中 1/3 交点处。','侧卧屈上腿，臀部外侧出现的凹陷处。','腰腿痛、坐骨神经痛、下肢麻木、髋部疼痛。','肘尖或拇指深按揉 1–2 分钟。','','腰痛,坐骨神经痛');
+P('GB31','风市','fengshi','GB','下肢','股部，髌底上 7 寸，大腿外侧中部。','自然直立垂手，中指尖所指的大腿外侧处。','下肢麻木、腰腿痛、皮肤瘙痒、腿膝酸痛。','拇指按揉或拍打 1–2 分钟。','','皮肤瘙痒,坐骨神经痛');
+P('GB34','阳陵泉','yanglingquan','GB','下肢','小腿外侧，腓骨头前下方凹陷中。','膝外侧下方摸到圆形骨突，其前下方凹陷处。','胁肋痛、口苦、呕吐、膝痛、下肢麻木、筋脉拘急。','拇指按揉 1–2 分钟；中医称「筋会阳陵泉」。','','膝痛,腿脚抽筋,胁痛,坐骨神经痛');
+P('GB39','悬钟','xuanzhong','GB','下肢','小腿外侧，外踝尖上 3 寸，腓骨前缘。','外踝尖上四横指，小腿外侧骨的前缘。','项强、胸胁胀痛、下肢麻木、踝痛、记忆减退。','拇指按揉 1–2 分钟。','','颈肩酸痛,踝痛');
+P('GB40','丘墟','qiuxu','GB','足部','踝区，外踝的前下方，趾长伸肌腱的外侧凹陷中。','外踝前下方凹陷处。','踝痛、胸胁痛、目赤肿痛、下肢麻木。','拇指按揉 1 分钟。','','踝痛,胁痛');
+P('GB41','足临泣','zulinqi','GB','足部','足背，第 4、5 跖骨底结合部的前方，第 5 趾长伸肌腱外侧凹陷中。','足背第 4、5 趾之间向后，两骨交合前的凹陷。','头痛、目赤、胁肋痛、月经不调、足背肿痛、乳房胀痛。','拇指按揉 1 分钟。','','头痛,月经不调,胁痛');
+/* 足厥阴肝经 */
+P('LR1','大敦','dadun','LR','足部','足趾，大趾末节外侧，趾甲角旁 0.1 寸。','大脚趾外侧指甲角旁。','疝气、遗尿、月经不调、经闭、崩漏。','指腹轻掐按揉。','','月经不调,尿频');
+P('LR2','行间','xingjian','LR','足部','足背，第 1、2 趾间，趾蹼缘后方赤白肉际处。','足背大脚趾与二趾之间的趾蹼后方。','头痛、目赤肿痛、失眠、胁痛、痛经、小便不利、口苦。','拇指按揉 1 分钟，常用于清肝火。','','头痛,目赤,失眠,痛经');
+P('LR3','太冲','taichong','LR','足部','足背，第 1、2 跖骨间，跖骨底结合部前方凹陷中，或触及动脉搏动处。','足背大趾与二趾之间，向足踝方向推到两骨交汇前的凹陷。','头痛、眩晕、目赤、失眠、急躁易怒、胁肋胀痛、月经不调、痛经、足背痛。','拇指由轻到重按揉 1–2 分钟。','孕妇慎用；局部有动脉时避免重压。','头痛,眩晕,失眠,焦虑,高血压,痛经,月经不调');
+P('LR8','曲泉','ququan','LR','下肢','膝部，腘横纹内侧端，半腱肌肌腱内缘凹陷中。','屈膝，膝窝横纹内侧端的凹陷。','膝痛、小腿麻木、月经不调、遗精、小便不利、腹痛。','拇指按揉 1–2 分钟。','','膝痛,月经不调');
+P('LR13','章门','zhangmen','LR','胸腹','腹部，第 11 肋游离端下际。','侧腹部，摸到最下方一根短肋，其下缘即是。','腹痛、腹胀、腹泻、胁肋痛、痞块。','指腹轻柔按揉 1 分钟。','右侧深部为肝脏，避免重按。','腹胀,胁痛,胃痛');
+P('LR14','期门','qimen','LR','胸腹','胸部，第 6 肋间隙，前正中线旁开 4 寸。','乳头直下，第 6 肋间隙处。','胸胁胀痛、呕吐、呃逆、腹胀、乳房胀痛。','指腹轻按揉 1 分钟。','避免深部重压。','胁痛,恶心,月经不调');
+/* 任脉 */
+P('CV4','关元','guanyuan','CV','胸腹','下腹部，脐中下 3 寸，前正中线上。','肚脐正下方四横指。','元气虚损、腹痛腹泻、遗尿尿频、月经不调、痛经带下、不孕、乏力。','掌心或掌根顺时针揉腹，或温和艾灸。','孕妇禁按禁灸；膀胱充盈时勿重压。','痛经,月经不调,尿频,疲劳乏力,手脚冰凉');
+P('CV6','气海','qihai','CV','胸腹','下腹部，脐中下 1.5 寸，前正中线上。','肚脐正下方约两横指。','腹痛腹泻、便秘、遗尿、乏力气短、月经不调。','掌根轻揉 1–2 分钟或艾灸。','孕妇慎用；膀胱充盈时勿重压。','疲劳乏力,腹胀,便秘,月经不调');
+P('CV8','神阙','shenque','CV','胸腹','脐区，脐中央。','肚脐正中。','腹痛、腹泻、腹胀、水肿、虚脱、便秘。','以脐为中心顺时针摩腹 2–3 分钟；传统多用敷脐或艾灸。','禁针刺；脐部皮肤破损者禁按。','腹泻,腹胀,便秘,手脚冰凉');
+P('CV12','中脘','zhongwan','CV','胸腹','上腹部，脐中上 4 寸，前正中线上。','肚脐与胸骨下端连线的中点。','胃痛、腹胀、呕吐、呃逆、食欲不振、腹泻。','掌心顺时针按揉 1–3 分钟。','急腹症及孕妇慎按。','胃痛,腹胀,恶心,腹泻');
+P('CV17','膻中','danzhong','CV','胸腹','胸部，横平第 4 肋间隙，前正中线上。','两乳头连线的中点。','胸闷胸痛、心悸、咳嗽气喘、呃逆、乳少。','大鱼际上下擦热，或指腹按揉 1–2 分钟。','急性胸痛须立即就医。','心悸,胸闷,咳嗽,气喘');
+P('CV22','天突','tiantu','CV','颈项','颈部，胸骨上窝中央，前正中线上。','锁骨之间的胸骨上窝正中凹陷。','咳嗽、气喘、咽喉肿痛、吞咽困难、呃逆。','指腹轻按揉，方向朝下，勿重压气管。','','咳嗽,气喘,咽痛');
+P('CV23','廉泉','lianquan','CV','颈项','颈部，喉结上方，舌骨上缘凹陷中，前正中线上。','喉结上方，摸到舌骨下缘的凹陷。','咽喉肿痛、吞咽困难、口舌生疮、舌强不语、流涎。','拇指轻按揉 1 分钟。','','咽痛,口舌生疮');
+P('CV24','承浆','chengjiang','CV','头面','面部，颏唇沟的正中凹陷处。','下唇与下巴之间沟槽的正中。','口眼歪斜、流涎、齿痛、牙龈肿痛、口舌生疮。','指腹按揉 1 分钟。','','口舌生疮,面神经麻痹');
+/* 督脉 */
+P('GV1','长强','changqiang','GV','腰骶','会阴区，尾骨下方，尾骨端与肛门连线的中点处。','尾骨尖与肛门之间的中点。','痔疮、脱肛、便血、腰骶痛、腹泻便秘。','清洁局部后轻柔按揉 1 分钟。','局部请注意卫生，避免大力按压。','痔疮,腰痛,便秘');
+P('GV4','命门','mingmen','GV','腰骶','脊柱区，第 2 腰椎棘突下凹陷中，后正中线上。','与肚脐相对的腰椎棘突下凹陷。','腰痛、腰膝酸软、遗精、阳痿、月经不调、腹泻、畏寒乏力。','搓热双手温熨腰部，或按揉 1–2 分钟。','','腰痛,手脚冰凉,疲劳乏力,尿频');
+P('GV14','大椎','dazhui','GV','颈项','脊柱区，第 7 颈椎棘突下凹陷中，后正中线上。','低头时颈部最突出的骨节下方凹陷。','发热、感冒、项强、肩背痛、咳嗽气喘。','指腹按揉 1–2 分钟；刮痧拔罐须由专业人员进行。','','感冒,发热,颈肩酸痛,落枕');
+P('GV16','风府','fengfu','GV','颈项','颈后区，枕外隆凸直下，两侧斜方肌之间凹陷中。','后脑勺突出骨头正下方，两条大筋之间的凹陷。','头痛、项强、眩晕、失音、咽喉肿痛。','只宜轻柔按揉 1 分钟。','深部邻近延髓，严禁重压或自行深刺。','头痛,眩晕,颈肩酸痛');
+P('GV20','百会','baihui','GV','头面','头部，前发际正中直上 5 寸，或两耳尖连线中点处。','两耳尖连线与头部正中线的交点。','头痛、眩晕、失眠、健忘、脱肛、子宫脱垂、中风、鼻塞。','指腹按揉或五指指尖轻叩 1–2 分钟。','','头痛,眩晕,失眠,疲劳乏力');
+P('GV22','上星','shangxing','GV','头面','头部，前发际正中直上 1 寸。','前发际正中向上一横指。','头痛、目痛、鼻塞、鼻出血、眩晕。','中指按揉 1 分钟。','','头痛,鼻塞');
+P('GV26','水沟','shuigou','GV','头面','面部，人中沟的上 1/3 与中 1/3 交点处。','人中沟上三分之一处。','昏迷、晕厥、中暑、口眼歪斜、腰背强痛。','拇指指甲掐按，用于急救辅助。','意识不清时须同时立即呼叫急救，不可仅靠掐按。','中暑,昏迷');
+/* 经外奇穴 */
+P('EX-HN1','四神聪','sishencong','EX','头面','头顶部，百会前后左右各旁开 1 寸，共 4 穴。','先取百会，其前后左右各一横指处。','头痛、眩晕、失眠、健忘、注意力不集中。','四指同时按揉或轻叩 1–2 分钟。','','头痛,眩晕,失眠');
+P('EX-HN3','印堂','yintang','EX','头面','头部，两眉毛内侧端中间的凹陷中。','两眉头的正中间。','头痛、眩晕、失眠、鼻塞、鼻出血、眉棱骨痛、小儿惊风。','拇指按揉或两指交替向上推按 1–2 分钟。','','头痛,失眠,鼻塞,眩晕,焦虑');
+P('EX-HN5','太阳','taiyang','EX','头面','头部，眉梢与目外眦之间，向后约 1 横指的凹陷中。','眉梢与外眼角之间向后一横指的凹陷。','头痛、偏头痛、目赤肿痛、眼疲劳、面神经麻痹。','中指按揉，顺逆时针各 1 分钟。','','头痛,偏头痛,眼疲劳');
+P('EX-HN6','耳尖','erjian','EX','头面','耳廓顶端。','把耳廓向前折，顶端尖处。','发热、目赤肿痛、头痛、咽喉肿痛、高血压。','拇指食指揉捏耳尖至局部发热。','传统点刺放血须由医师操作。','发热,目赤,高血压');
+P('EX-AN','安眠','anmian','EX','颈项','颈部，翳风与风池连线的中点。','耳垂后方凹陷与后颈大筋间凹陷连线的中点。','失眠、头痛、眩晕、心悸、烦躁。','双手中指按揉 1–2 分钟。','','失眠,头痛,心悸');
+P('EX-UE8','落枕穴','laozhen','EX','手','手背，第 2、3 掌骨间，指掌关节后约 0.5 寸处。','手背食指与中指之间，掌指关节后约半横指。','落枕、项强、手臂痛、胃痛、咽喉痛。','按揉的同时缓慢转动颈部。','','落枕,颈肩酸痛');
+P('EX-UE9','八邪','baxie','EX','手','手背，第 1 至第 5 指间，指蹼缘后方赤白肉际处，左右共 8 穴。','手背各指缝的指蹼后方。','手指麻木、疼痛、肿胀、烦热。','拇指与食指相对捏按各指缝。','','手臂麻木');
+P('EX-UE11','十宣','shixuan','EX','手','手指尖端，距指甲游离缘 0.1 寸，左右共 10 穴。','十个手指指尖正中。','昏迷、高热、中暑、手指麻木、咽喉肿痛。','日常用拇指指尖掐按；传统点刺放血须医师操作。','意识不清须立即就医。','中暑,昏迷,发热');
+P('EX-LE2','鹤顶','heding','EX','下肢','膝部，髌底中点上方凹陷处。','膝盖骨上缘正中的凹陷。','膝痛、膝关节无力、屈伸不利。','指腹按揉 1 分钟。','关节红肿热痛急性期禁按。','膝痛');
+P('EX-LE4','膝眼','xiyan','EX','下肢','膝部，髌韧带两侧凹陷处；内侧称内膝眼，外侧称外膝眼。','膝盖骨下方，髌韧带两旁的凹陷。','膝痛、膝关节肿胀、屈伸不利。','双手拇指按揉内外膝眼 1–2 分钟。','关节红肿热痛急性期禁重按。','膝痛');
+P('EX-LE6','胆囊穴','dannang','EX','下肢','小腿外侧上部，阳陵泉直下 1–2 寸压痛最明显处。','阳陵泉下方约两横指，按压最酸痛处。','胆囊炎、胆绞痛的辅助调理、下肢麻木。','拇指按揉 1 分钟。','剧烈腹痛或疑似急症须立即就医。','胁痛');
+P('EX-LE7','阑尾穴','lanwei','EX','下肢','小腿外侧上部，足三里直下约 2 寸的压痛点。','足三里下方约三横指，按压明显酸痛处。','阑尾炎辅助参考、腹痛、消化不良。','仅在明确非急腹症时轻按 1 分钟。','疑似急性阑尾炎须立即就医，切勿按揉延误治疗。','腹痛');
+
+const MNAME=Object.fromEntries(MERIDIANS.map(m=>[m.id,m.name]));
+
+const SYMPTOMS=[
+{cat:'头面·五官',name:'头痛 / 偏头痛',desc:'前额痛多取合谷、印堂；偏头痛取太阳、率谷、风池；紧张性头痛取风池、百会。',pts:['LI4','EX-HN3','EX-HN5','GB20','GV20','LR3','GB8'],tip:'每穴按揉 1–2 分钟。持续剧烈头痛或伴呕吐、视物模糊、肢体无力须立即就医。'},
+{cat:'头面·五官',name:'眼疲劳 / 目赤',desc:'长时间用眼后按揉眼周穴位，可配合远眺与热敷。',pts:['BL2','ST2','EX-HN5','GB1','GV20','LR2'],tip:'睛明、承泣禁重压眼球；眼部红肿疼痛明显请就医。'},
+{cat:'头面·五官',name:'耳鸣 / 听力下降',desc:'耳周穴位与远端取穴配合，太溪侧重肾虚型耳鸣。',pts:['SI19','TE17','TE3','TE5','KI3','GB20'],tip:'突发单侧听力下降、眩晕须尽快就诊耳鼻喉科。'},
+{cat:'头面·五官',name:'牙痛 / 口舌生疮',desc:'合谷为面口要穴，配颊车、内庭清胃火；口疮配劳宫、廉泉。',pts:['LI4','ST6','ST44','PC8','CV23','HT9'],tip:'牙痛常需口腔科处理；按摩只能暂时缓解。'},
+{cat:'头面·五官',name:'头晕 / 眩晕',desc:'肝阳上亢配太冲、太溪；气血不足配百会、四神聪；颈源性配风池、天柱。',pts:['GV20','GB20','LR3','KI3','EX-HN3','EX-HN1'],tip:'眩晕伴言语不清、肢体麻木、剧烈呕吐须急诊。'},
+{cat:'颈肩·上肢',name:'落枕 / 项强',desc:'后溪与落枕穴为经验效穴，配合风池、天柱、肩井活动颈部。',pts:['SI3','EX-UE8','GB20','BL10','GB21','GV14'],tip:'按揉的同时缓慢小幅转动颈部，切忌暴力扳动。'},
+{cat:'颈肩·上肢',name:'肩颈酸痛',desc:'长期伏案、手机颈常用组合，肩井孕妇禁按。',pts:['GB20','GB21','SI11','LI15','GV14','TE5'],tip:'每穴 1–2 分钟，配合热敷与定时活动效果更好。'},
+{cat:'颈肩·上肢',name:'手臂麻木',desc:'沿上肢三条阳经与心包经取穴，注意排查颈椎问题。',pts:['LI11','LI4','TE5','PC6','SI3','TE3'],tip:'持续麻木或伴无力须排查颈椎病与周围神经病变。'},
+{cat:'腰背·下肢',name:'腰痛 / 腰肌劳损',desc:'腘窝委中是腰背要穴，配肾俞、大肠俞、命门。',pts:['BL23','BL25','BL40','GV4','BL57','GB30'],tip:'急性扭伤 24 小时内先冷敷，不宜重按；伴下肢放射痛请就医。'},
+{cat:'腰背·下肢',name:'坐骨神经痛 / 腿麻',desc:'环跳深按配委中、承山、阳陵泉，沿膀胱经与胆经疏导。',pts:['GB30','BL40','BL57','GB34','GB31','BL60'],tip:'需明确病因，腰椎间盘突出等请在医师指导下处理。'},
+{cat:'腰背·下肢',name:'膝痛 / 膝关节不适',desc:'膝眼、鹤顶为局部取穴，远端配阳陵泉、足三里、血海。',pts:['EX-LE4','EX-LE2','GB34','ST36','SP10','SP9'],tip:'关节红肿热痛、积液或外伤须先就诊，急性期禁重按。'},
+{cat:'腰背·下肢',name:'腿脚抽筋',desc:'腓肠肌痉挛按承山、阳陵泉，配合太溪、昆仑。',pts:['BL57','GB34','KI3','BL60','ST36'],tip:'发作时先缓慢拉伸小腿，平时注意保暖与补液。'},
+{cat:'脾胃·肠道',name:'胃痛 / 胃胀',desc:'中脘为胃之募穴，配足三里、内关、公孙、胃俞。',pts:['CV12','ST36','PC6','SP4','BL21','ST25'],tip:'剧烈胃痛、呕血黑便、持续呕吐须立即就医。'},
+{cat:'脾胃·肠道',name:'腹泻',desc:'天枢、神阙温中，配足三里、阴陵泉健脾化湿。',pts:['ST25','CV8','ST36','SP9','BL20','CV4'],tip:'腹泻伴高热、脱水或脓血便请及时就诊；孕妇禁按关元。'},
+{cat:'脾胃·肠道',name:'便秘',desc:'支沟、天枢为常用组合，配大肠俞、足三里、气海推动肠道。',pts:['TE6','ST25','BL25','ST36','CV6','ST40'],tip:'顺时针摩腹，同时增加饮水与膳食纤维；长期便秘须查明原因。'},
+{cat:'脾胃·肠道',name:'恶心 / 晕车 / 呃逆',desc:'内关是止呕要穴，配中脘、公孙、膻中。',pts:['PC6','CV12','SP4','CV17','ST36'],tip:'出发前 30 分钟开始按揉内关效果较好。'},
+{cat:'脾胃·肠道',name:'痔疮 / 脱肛',desc:'长强局部配承山、大肠俞、百会。',pts:['GV1','BL57','BL25','GV20','BL67'],tip:'保持排便通畅；出血较多或脱出不能回纳须就医。至阴孕妇禁用。'},
+{cat:'睡眠·情志',name:'失眠 / 多梦',desc:'神门、内关安神，三阴交、涌泉引火归元，安眠为经验效穴。',pts:['HT7','PC6','SP6','KI1','EX-AN','GV20'],tip:'睡前半小时按揉，配合泡脚与减少屏幕时间。孕妇禁按三阴交。'},
+{cat:'睡眠·情志',name:'焦虑 / 心悸 / 胸闷',desc:'内关、神门、膻中宽胸安神，太冲、劳宫疏肝清心。',pts:['PC6','HT7','CV17','LR3','PC8','BL15'],tip:'心悸伴胸痛、气短、晕厥须立即就医排查心脏问题。'},
+{cat:'睡眠·情志',name:'疲劳乏力 / 精力差',desc:'足三里、气海、关元补气，配脾俞、肾俞、百会。',pts:['ST36','CV6','CV4','BL20','BL23','GV20'],tip:'长期疲劳需排查睡眠、贫血、甲状腺等问题。孕妇禁按关元。'},
+{cat:'睡眠·情志',name:'手脚冰凉',desc:'涌泉、太溪引血下行，关元、命门、肾俞温阳。',pts:['KI1','KI3','CV4','GV4','BL23','ST36'],tip:'可配合温水泡脚与温和艾灸；持续冰凉伴麻木请就医。'},
+{cat:'妇科·泌尿',name:'痛经 / 月经不调',desc:'三阴交为妇科要穴，配关元、血海、太冲、次髎。',pts:['SP6','CV4','SP10','LR3','CV6','BL32'],tip:'孕妇禁按三阴交、关元、次髎；剧烈痛经或异常出血须就医。'},
+{cat:'妇科·泌尿',name:'尿频 / 遗尿',desc:'关元、气海配肾俞、太溪温肾缩尿，三阴交调肝脾肾。',pts:['CV4','CV6','BL23','KI3','SP6','GV4'],tip:'伴尿痛、血尿或发热须排查泌尿系统感染。'},
+{cat:'妇科·泌尿',name:'水肿',desc:'阴陵泉健脾利湿，复溜、肾俞、太溪调肾，足三里助运化。',pts:['SP9','KI7','BL23','KI3','ST36','CV6'],tip:'下肢凹陷性水肿或伴胸闷气短须排查心肾疾病。'},
+{cat:'感冒·发热',name:'感冒 / 鼻塞',desc:'迎香、印堂通鼻窍，风池、合谷、列缺疏风解表，大椎退热。',pts:['LI20','EX-HN3','GB20','LI4','LU7','GV14'],tip:'高热不退、呼吸困难或症状超过一周请就医。'},
+{cat:'感冒·发热',name:'咽喉肿痛',desc:'少商为咽喉要穴，配合谷、曲池、天突、照海。',pts:['LU11','LI4','LI11','CV22','KI6','LU10'],tip:'少商传统点刺放血须医师操作，日常改为轻掐按。吞咽困难或呼吸不畅须急诊。'},
+{cat:'感冒·发热',name:'咳嗽 / 气喘',desc:'列缺、肺俞宣肺，尺泽、太渊降气，膻中、天突宽胸利咽。',pts:['LU7','BL13','LU5','LU9','CV17','CV22'],tip:'咳喘持续加重、痰中带血或呼吸困难请及时就诊。'},
+{cat:'感冒·发热',name:'发热 / 中暑',desc:'大椎、曲池退热，关冲、十宣清热醒神。',pts:['GV14','LI11','TE1','EX-UE11','GV26','EX-HN6'],tip:'高热意识模糊须立即就医；十宣点刺须医师操作。'},
+{cat:'关节·其他',name:'皮肤瘙痒 / 湿疹',desc:'血海、曲池、合谷祛风止痒，三阴交、风市、肺俞调内。',pts:['SP10','LI11','LI4','SP6','GB31','BL13'],tip:'皮肤破溃、急性渗出时禁按局部；反复发作请就诊皮肤科。孕妇禁按三阴交。'},
+{cat:'关节·其他',name:'高血压辅助调理',desc:'太冲、曲池、风池平肝，太溪、涌泉、百会引火归元。',pts:['LR3','LI11','GB20','KI3','KI1','GV20'],tip:'不能替代降压药。血压未控制或波动大时避免重手法，遵医嘱。'},
+{cat:'关节·其他',name:'腹痛（明确非急症）',desc:'天枢、中脘、足三里调和肠胃，章门、期门疏肝。',pts:['ST25','CV12','ST36','LR13','LR14','CV6'],tip:'剧烈腹痛、板状腹、呕血、疑似阑尾炎须立即就医，切勿自行按揉延误。'}
+];
+
+/* 图片资源与来源（Wikimedia Commons / Wellcome Collection） */
+const IMG_FILES={
+'mer-lu':'Acupuncture chart, lung channel of hand taiyin, Chinese Wellcome L0037830.jpg',
+'mer-li':'Acupuncture chart, large intestine channel of hand yangming Wellcome L0037489.jpg',
+'mer-st':'Acupuncture chart, stomach channel of foot yangming, Chinese Wellcome L0037487.jpg',
+'mer-sp':'Acupuncture chart, spleen channel of foot taiyin, Chinese Wellcome L0037485.jpg',
+'mer-ht':'Acupuncture chart, heart channel of hand shaoyin, Chinese Wellcome L0037816.jpg',
+'mer-si':'Acupuncture chart, small intestine channel of hand taiyang Wellcome L0037818.jpg',
+'mer-bl':'Acupuncture chart, bladder channel of foot taiyang, Chinese Wellcome L0037820.jpg',
+'mer-ki':'Acupuncture chart, kidney channel of foot shaoyin, Chinese Wellcome L0037822.jpg',
+'mer-pc':'Chinese MS acu-moxa point chart; Pericardium channel Wellcome L0039524.jpg',
+'mer-te':'Acupuncture chart, sanjiao channel of hand shaoyang, Chinese Wellcome L0037823.jpg',
+'mer-gb':'Acupuncture chart, gall bladder channel of foot shaoyang Wellcome L0037825.jpg',
+'mer-lr':'Acupuncture chart, liver channel of foot jueyin, Chinese Wellcome L0037826.jpg',
+'mer-cv':'Acupuncture chart, renmai (the Director Vessel) Wellcome L0037828.jpg',
+'mer-gv':'Acupuncture chart, dumai (Governor Vessel), Chinese Wellcome L0037827.jpg',
+'wholebody':'Anterior and posterior whole-body acu-moxa charts, Chinese Wellcome L0037879.jpg',
+'figure':'Acupuncture Figure Wellcome L0043761.jpg',
+'woodmodel':'Wooden acupuncture model, Asia, 1600s. Front detail view of Wellcome L0057956.jpg',
+'statue':'Ming Bronze Acupuncture Statue (9834291045).jpg',
+'arm':'Acupuncture points and meridians. The arm. Wellcome L0035005.jpg',
+'foot':'Acupuncture points and meridians. The foot Wellcome L0043616.jpg',
+'chest':'Acupuncture chart of chest and abdomen, 17th C. Chinese Wellcome L0034709.jpg',
+'headfront':'Acupuncture chart of front of head, 17th C. Chinese woodcut Wellcome L0034707.jpg',
+'headback':'Acupuncture chart of back of head, 17th C. Chinese woodblock Wellcome L0034708.jpg',
+'headside':'Channels and acupoints of side of head, neck and shoulder Wellcome L0037862.jpg',
+'torsoside':'Channels and points of the side of the torso, general chart Wellcome L0037864.jpg',
+'threeyin':'Three hand yin channels and their acupoints, general chart Wellcome L0037865.jpg'
+};
+function srcLink(k){return 'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent((IMG_FILES[k]||'').replace(/ /g,'_'));}
+const ATLAS=[
+{k:'wholebody',t:'全身穴位正背面图',d:'正面与背面穴位总图，含穴名标注。'},
+{k:'figure',t:'人体穴位模型',d:'真实人体模型上的穴位与经络标注。'},
+{k:'woodmodel',t:'针灸铜人局部',d:'古代木质针灸模型，显示体表经络。'},
+{k:'statue',t:'明代针灸铜人',d:'全身铜人像，传统针灸教学模型。'},
+{k:'arm',t:'上肢穴位与经络',d:'手臂部穴位定位示意图。'},
+{k:'foot',t:'足部穴位与经络',d:'足部穴位定位示意图。'},
+{k:'chest',t:'胸腹部穴位图',d:'胸腹部穴位与经络分布。'},
+{k:'headfront',t:'头面穴位（正面）',d:'头面部正面穴位图。'},
+{k:'headback',t:'头项穴位（背面）',d:'头项部背面穴位图。'},
+{k:'headside',t:'头颈肩侧面经络',d:'头、颈、肩部侧面经络与穴位。'},
+{k:'torsoside',t:'躯干侧面经络',d:'躯干侧面经络与穴位总图。'},
+{k:'threeyin',t:'手三阴经穴位',d:'肺经、心经、心包经总图。'}
+];
+const BODY_REFS=['figure','woodmodel','statue'];
+
+/* 旧版简化示意图坐标（保留作数据参考，不再用于绘图） */
+const FRONT=[
+['EX-HN3',150,50],['EX-HN5',128,59],['EX-HN5',172,59],['GV20',150,24],['LI20',150,70],['CV24',150,86],
+['CV22',150,108],['CV17',150,156],['CV12',150,212],['CV8',150,244],['CV6',150,262],['CV4',150,282],
+['LU1',104,124],['LU1',196,124],['LI15',86,108],['LI15',214,108],['LI11',80,208],['LI11',220,208],
+['PC6',72,266],['PC6',228,266],['HT7',66,296],['HT7',234,296],['LI4',63,316],['LI4',237,316],
+['SP10',134,394],['SP10',166,394],['SP9',130,448],['SP9',170,448],['ST36',132,472],['ST36',168,472],
+['SP6',126,544],['SP6',174,544],['KI3',124,574],['KI3',176,574],['KI1',119,592],['KI1',181,592],['LR3',107,586],['LR3',193,586]
+];
+const BACK=[
+['GV20',150,24],['GB20',136,88],['GB20',164,88],['GV14',150,104],['GB21',118,108],['GB21',182,108],
+['BL13',136,132],['BL13',164,132],['SI11',113,150],['SI11',187,150],['BL15',136,156],['BL15',164,156],
+['BL18',136,194],['BL18',164,194],['BL20',136,218],['BL20',164,218],['BL21',136,232],['BL21',164,232],
+['BL23',136,262],['BL23',164,262],['BL25',136,284],['BL25',164,284],['BL32',134,314],['BL32',166,314],
+['TE5',72,266],['TE5',228,266],['SI3',66,298],['SI3',234,298],
+['GB30',118,352],['GB30',182,352],['GB31',108,400],['GB31',192,400],
+['BL40',126,452],['BL40',174,452],['BL57',125,522],['BL57',175,522],['BL60',124,570],['BL60',176,570],
+['BL67',117,592],['BL67',183,592]
+];
+
+/* ============ 状态与渲染 ============ */
+const state={tab:'points',q:'',mer:'ALL',area:'ALL',fav:false,body:'front',symCat:'ALL'};
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('jlmx_favs')||'[]'));}catch(e){}
+function saveFavs(){try{localStorage.setItem('jlmx_favs',JSON.stringify([...favs]));}catch(e){}}
+
+const $=s=>document.querySelector(s);
+const pointById=Object.fromEntries(POINTS.map(p=>[p.c,p]));
+
+function buildFilters(){
+  const mf=$('#merFilter');
+  const mers=['ALL',...MERIDIANS.map(m=>m.id)];
+  mf.innerHTML='<span class="flabel">经络</span>'+mers.map(id=>{
+    const label=id==='ALL'?'全部':(id==='EX'?'经外奇穴':MNAME[id].replace('手','').replace('足',''));
+    return `<button class="chip${id==='ALL'?' active':''}" data-mer="${id}" type="button">${label}</button>`;
+  }).join('');
+  const areas=['ALL',...new Set(POINTS.map(p=>p.a))];
+  $('#areaFilter').innerHTML='<span class="flabel">部位</span>'+areas.map(a=>
+    `<button class="chip${a==='ALL'?' active':''}" data-area="${a}" type="button">${a==='ALL'?'全部':a}</button>`).join('');
+  $('#symFilter').innerHTML='<span class="flabel">分类</span>'+['ALL',...new Set(SYMPTOMS.map(s=>s.cat))].map(c=>
+    `<button class="chip${c==='ALL'?' active':''}" data-sym="${c}" type="button">${c==='ALL'?'全部':c}</button>`).join('');
+}
+
+function matches(p,q){
+  if(!q)return true;
+  const hay=[p.n,p.py,p.c,MNAME[p.m],p.a,p.l,p.q,p.e,p.t,p.g].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));
+}
+
+function renderPoints(){
+  const list=POINTS.filter(p=>
+    (state.mer==='ALL'||p.m===state.mer)&&
+    (state.area==='ALL'||p.a===state.area)&&
+    (!state.fav||favs.has(p.c))&&
+    matches(p,state.q));
+  $('#count').textContent=list.length;
+  $('#pointGrid').innerHTML=list.length?list.map(p=>`
+    <article class="pcard" data-id="${p.c}" tabindex="0" role="button" aria-label="查看${p.n}详情">
+      <span class="pcode">${p.c}</span>
+      <h3>${p.n}<span class="py">${p.py.toUpperCase()}</span></h3>
+      <div class="badges">
+        <span class="badge">${MNAME[p.m]}</span><span class="badge ghost">${p.a}</span>
+        ${p.w?'<span class="badge warn">有禁忌</span>':''}
+      </div>
+      <p class="loc">${p.l}</p>
+      <div class="tags">${p.t.split(',').filter(Boolean).slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <button class="star${favs.has(p.c)?' on':''}" data-star="${p.c}" type="button">${favs.has(p.c)?'已收藏':'＋收藏'}</button>
+    </article>`).join(''):
+    `<div class="empty" style="grid-column:1/-1"><h3>没有找到相关穴位</h3><p>试试其他关键词，例如「合谷」「zusanli」「失眠」，或清除筛选条件。</p></div>`;
+}
+
+function atlasCard(k){
+  const a=ATLAS.find(x=>x.k===k);
+  return `<figure class="atlas-card" data-zoom="assets/${k}.webp" data-title="${a.t}" data-file="${k}">
+    <img src="assets/${k}.webp" alt="${a.t}" loading="lazy">
+    <figcaption><b>${a.t}</b><span class="adesc">${a.d}<br><span class="srcnote">原图：<a href="${srcLink(k)}" target="_blank" rel="noopener">Wikimedia Commons</a></span></span></figcaption>
+  </figure>`;
+}
+function renderBody(){
+  const front=state.body==='front';
+  const img=$('#bodyImg');
+  img.src='assets/body-'+(front?'front':'back')+'.webp';
+  img.alt=front?'正面穴位图':'背面穴位图';
+  img.dataset.zoom=img.src;
+  img.dataset.title=(front?'正面':'背面')+'穴位图 · Wellcome Collection';
+  img.dataset.file='wholebody';
+  document.querySelectorAll('#bodyToggle button').forEach(b=>b.classList.toggle('active',b.dataset.view===state.body));
+  $('#bodyRefs').innerHTML=BODY_REFS.map(atlasCard).join('');
+  $('#pointIndex').innerHTML=POINTS.map(p=>`<button class="pill click" data-open="${p.c}" type="button">${p.n}</button>`).join('');
+}
+function renderAtlas(){$('#atlasGrid').innerHTML=ATLAS.map(a=>atlasCard(a.k)).join('');}
+function openZoom(src,title,key){
+  $('#zoomImg').src=src;
+  $('#zoomCap').innerHTML=(title||'图片')+(key?'　·　<a href="'+srcLink(key)+'" target="_blank" rel="noopener">查看原图与授权信息</a>':'');
+  $('#zoomlay').classList.add('show');
+}
+function closeZoom(){$('#zoomlay').classList.remove('show');}
+
+function renderFlow(){
+  const order=['LU','LI','ST','SP','HT','SI','BL','KI','PC','TE','GB','LR'];
+  $('#flowRow').innerHTML=order.map((id,i)=>
+    `${i?'<span class="pill arrow">→</span>':''}<button class="pill click" data-mer="${id}" type="button">${MNAME[id].replace('手','').replace('足','')}</button>`).join('')+
+    '<span class="pill arrow">→</span><span class="pill">肺经（循环）</span>';
+}
+function renderMeridians(){
+  $('#merList').innerHTML=MERIDIANS.map((m,i)=>`
+    <article class="mer" data-m="${m.id}">
+      <div class="mer-head"><span class="mnum">${String(i+1).padStart(2,'0')}</span>
+        <div><strong>${m.name}</strong><span class="abbr">${m.abbr}</span></div>
+        <span class="cat">${m.cat} · ${POINTS.filter(p=>p.m===m.id).length} 穴</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+      </div>
+      <div class="mer-body">
+        ${m.id!=='EX'?`<div class="lbl">经络循行古图</div>
+        <img class="mer-chart" src="assets/mer-${m.id}.webp" alt="${m.name}循行图" data-zoom="assets/mer-${m.id}.webp" data-title="${m.name} · 经络循行古图" data-file="mer-${m.id}" loading="lazy">
+        <p class="srcnote">Wellcome Collection · CC BY 4.0 · <a href="${srcLink('mer-'+m.id)}" target="_blank" rel="noopener">原图</a>（点击图片放大）</p>`:''}
+        <div class="lbl">循行路线（白话）</div><p>${m.flow}</p>
+        <div class="lbl">主治概要</div><p>${m.treat}</p>
+        <div class="lbl">常用穴位</div>
+        <div class="pts pillrow">${POINTS.filter(p=>p.m===m.id).map(p=>`<button class="pill click" data-open="${p.c}" type="button">${p.n}</button>`).join('')}</div>
+      </div>
+    </article>`).join('');
+}
+function renderSymptoms(){
+  const list=SYMPTOMS.filter(s=>state.symCat==='ALL'||s.cat===state.symCat);
+  $('#symGrid').innerHTML=list.map(s=>`
+    <article class="sym">
+      <h3>${s.name}</h3>
+      <p class="desc">${s.desc}</p>
+      <div class="ptline">${s.pts.map(id=>`<button class="pill click" data-open="${id}" type="button">${pointById[id].n}</button>`).join('')}</div>
+      <div class="tip">${s.tip}</div>
+    </article>`).join('')||'<div class="empty">该分类暂无内容</div>';
+  document.querySelectorAll('#symFilter .chip').forEach(b=>b.classList.toggle('active',b.dataset.sym===state.symCat));
+}
+
+function openPoint(id){
+  const p=pointById[id]; if(!p)return;
+  const related=SYMPTOMS.filter(s=>s.pts.includes(id)).slice(0,8);
+  $('#drawerContent').innerHTML=`
+    <span class="dpy">${p.py.toUpperCase()} · ${p.c}</span>
+    <h2>${p.n}</h2>
+    <div class="dbadges">
+      <span class="badge">${MNAME[p.m]}</span><span class="badge ghost">${p.a}</span>
+      ${p.w?'<span class="badge warn">有使用禁忌</span>':''}
+    </div>
+    <div class="dsec"><h4>标准定位</h4><p>${p.l}</p></div>
+    ${p.q?`<div class="dsec"><h4>简便取穴</h4><p>${p.q}</p></div>`:''}
+    <div class="dsec"><h4>主治与功效</h4><p>${p.e}</p></div>
+    <div class="dsec act"><h4>按摩手法</h4><p>${p.g||'用指腹轻柔按揉 1–2 分钟，以酸胀舒适为度。'}</p></div>
+    ${p.w?`<div class="dsec warn"><h4>注意事项</h4><p>${p.w}</p></div>`:''}
+    ${related.length?`<div class="dsec"><h4>相关不适 · 配穴速查</h4><div class="drel">${related.map(s=>`<button class="pill click" data-symp="${s.name}" type="button">${s.name}</button>`).join('')}</div></div>`:''}
+    <button class="dfav${favs.has(p.c)?' on':''}" id="drawerFav" type="button">${favs.has(p.c)?'✓ 已收藏，点击取消':'＋ 收藏这个穴位'}</button>`;
+  $('#drawer').classList.add('open');$('#overlay').classList.add('show');
+  $('#drawer').scrollTop=0;
+}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#overlay').classList.remove('show');}
+
+function switchTab(tab){
+  state.tab=tab;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  ['points','body','meridians','atlas','symptoms','guide'].forEach(v=>$('#view-'+v).hidden=(v!==tab));
+  if(tab==='points')renderPoints();
+  if(tab==='body')renderBody();
+  if(tab==='atlas')renderAtlas();
+  if(tab==='symptoms')renderSymptoms();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ 事件 ============ */
+buildFilters();renderFlow();renderMeridians();renderPoints();
+
+$('#q').addEventListener('input',e=>{state.q=e.target.value.trim();if(state.tab!=='points')switchTab('points');else renderPoints();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus();}
+  if(e.key==='Escape'){closeDrawer();closeZoom();}
+});
+$('#favToggle').addEventListener('click',()=>{
+  state.fav=!state.fav;
+  $('#favToggle').classList.toggle('on',state.fav);
+  $('#favToggle').textContent=state.fav?'★ 只看收藏':'☆ 只看收藏';
+  if(state.tab!=='points')switchTab('points');else renderPoints();
+});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)switchTab(b.dataset.tab);});
+$('#merFilter').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mer]');if(!b)return;
+  state.mer=b.dataset.mer;
+  document.querySelectorAll('#merFilter .chip').forEach(c=>c.classList.toggle('active',c===b));
+  renderPoints();
+});
+$('#areaFilter').addEventListener('click',e=>{
+  const b=e.target.closest('[data-area]');if(!b)return;
+  state.area=b.dataset.area;
+  document.querySelectorAll('#areaFilter .chip').forEach(c=>c.classList.toggle('active',c===b));
+  renderPoints();
+});
+$('#symFilter').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sym]');if(!b)return;
+  state.symCat=b.dataset.sym;renderSymptoms();
+});
+$('#pointGrid').addEventListener('click',e=>{
+  const star=e.target.closest('[data-star]');
+  if(star){const id=star.dataset.star;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();renderPoints();return;}
+  const card=e.target.closest('.pcard');if(card)openPoint(card.dataset.id);
+});
+$('#pointGrid').addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pcard')){e.preventDefault();openPoint(e.target.dataset.id);}
+});
+$('#flowRow').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mer]');if(!b)return;
+  const el=document.querySelector(`.mer[data-m="${b.dataset.mer}"]`);
+  if(el){el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'center'});}
+  switchTab('meridians');
+  setTimeout(()=>{const t=document.querySelector(`.mer[data-m="${b.dataset.mer}"]`);if(t){t.classList.add('open');t.scrollIntoView({behavior:'smooth',block:'center'});}},60);
+});
+$('#merList').addEventListener('click',e=>{
+  const pill=e.target.closest('[data-open]');if(pill){openPoint(pill.dataset.open);return;}
+  const head=e.target.closest('.mer-head');if(head)head.parentElement.classList.toggle('open');
+});
+$('#symGrid').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPoint(b.dataset.open);});
+$('#bodyToggle').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){state.body=b.dataset.view;renderBody();}});
+$('#pointIndex').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPoint(b.dataset.open);});
+document.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const z=e.target.closest('[data-zoom]');
+  if(z){openZoom(z.dataset.zoom,z.dataset.title,z.dataset.file);return;}
+  if(e.target.id==='zoomlay'||e.target.closest('#zoomClose'))closeZoom();
+});
+$('#drawer').addEventListener('click',e=>{
+  if(e.target.closest('#drawerClose')){closeDrawer();return;}
+  if(e.target.closest('#drawerFav')){
+    const id=$('#drawer h2').textContent;
+    const p=POINTS.find(x=>x.n===id);if(!p)return;
+    favs.has(p.c)?favs.delete(p.c):favs.add(p.c);saveFavs();openPoint(p.c);renderPoints();return;
+  }
+  const s=e.target.closest('[data-symp]');
+  if(s){closeDrawer();switchTab('symptoms');state.symCat=s.dataset.symp;renderSymptoms();
+    document.querySelectorAll('#symFilter .chip').forEach(c=>c.classList.toggle('active',c.dataset.sym===state.symCat));}
+});
+$('#overlay').addEventListener('click',closeDrawer);
+const VIEWS=['points','body','meridians','atlas','symptoms','guide'];
+window.addEventListener('hashchange',()=>{if(VIEWS.includes(location.hash.slice(1)))switchTab(location.hash.slice(1));});
+if(VIEWS.includes(location.hash.slice(1)))switchTab(location.hash.slice(1));
+</script>
+</body>
+</html>
