@@ -183,6 +183,12 @@ th{color:var(--jade);font-weight:600;width:48%;background:rgba(47,107,95,.04)}
 .dsec.warn h4{color:var(--cinnabar)}
 .dsec.warn p{color:#7d443b;background:var(--cinnabar-soft);padding:10px 12px;border-radius:8px}
 .dsec.act p{background:var(--jade-soft);padding:10px 12px;border-radius:8px;color:#2a5b52}
+.photo-tag{display:inline-block;font-size:10px;font-weight:500;color:#2a6b5e;background:#e6f2ed;border:1px solid #bcd9cd;border-radius:20px;padding:1px 7px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.acu-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.acu-gallery .ag{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;cursor:zoom-in}
+.acu-gallery .ag img{display:block;width:100%;height:86px;object-fit:contain;background:#fff;border-radius:6px}
+.acu-gallery .ag .agn{font-size:12px;font-weight:600;margin-top:4px;color:var(--ink);cursor:pointer}
+.acu-gallery .ag .agn:hover{color:var(--jade);text-decoration:underline}
 /* 穴位详情里的真人取穴彩图 */
 .acupic{margin:0 0 4px}
 .acupic img{display:block;width:100%;max-height:360px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
@@ -281,8 +287,10 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
               <div class="atlas-grid mini" id="bodyRefs"></div>
             </div>
             <div class="gcard" style="margin-top:14px">
-              <h3>常用穴位速点</h3>
-              <p>按部位查找，点击穴位名打开标准定位、简便取穴与按摩方法。</p>
+              <h3>真人取穴图库 · 常用穴位</h3>
+              <p>下列穴位配有真人局部取穴彩图，点击图片或名称查看大图与完整定位信息。点击卡片放大取穴图，点击名称打开详情。</p>
+              <div class="acu-gallery" id="acuGallery"></div>
+              <h4 style="font-size:13px;margin:14px 0 6px;color:var(--ink2)">全部穴位速点</h4>
               <div class="pillrow" id="pointIndex"></div>
             </div>
           </div>
@@ -679,6 +687,14 @@ const ATLAS=[
 {k:'threeyin',t:'手三阴经穴位',d:'肺经、心经、心包经总图。'}
 ];
 const BODY_REFS=['figure','woodmodel','statue'];
+// 有专属真人取穴图的穴位（来自用户提供的取穴图资料）→ {n:穴名}
+const POINT_PHOTO={
+ 'GV26':'人中','LI4':'合谷','ST36':'足三里','LR3':'太冲','SP4':'公孙','KI3':'太溪','LI11':'曲池','HT3':'少海',
+ 'PC6':'内关','KI1':'涌泉','LR8':'曲泉','TE23':'丝竹空','ST1':'承泣','ST25':'天枢','LI20':'迎香','SI3':'后溪',
+ 'LU11':'少商','GB30':'环跳','CV22':'天突','LU1':'中府','LU10':'鱼际','ST40':'丰隆','GB8':'率谷','GB20':'风池',
+ 'ST44':'内庭','GV14':'大椎','LR1':'大敦','KI7':'复溜','TE5':'外关','BL10':'天柱','GV20':'百会','CV24':'承浆',
+ 'EX-UE11':'十宣'
+};
 /* 写实彩色照片：按主题分组 */
 const PHOTO_GROUPS=[
   {t:'彩色经络与穴位示意',d:'现代彩绘的人体经络与穴位标注，彩色呈现更直观。',items:[
@@ -760,7 +776,7 @@ function renderPoints(){
   $('#pointGrid').innerHTML=list.length?list.map(p=>`
     <article class="pcard" data-id="${p.c}" tabindex="0" role="button" aria-label="查看${p.n}详情">
       <span class="pcode">${p.c}</span>
-      <h3>${p.n}<span class="py">${p.py.toUpperCase()}</span></h3>
+      <h3>${p.n}<span class="py">${p.py.toUpperCase()}</span>${POINT_PHOTO[p.c]?'<span class="photo-tag" title="有真人取穴彩图">📷 取穴图</span>':''}</h3>
       <div class="badges">
         <span class="badge">${MNAME[p.m]}</span><span class="badge ghost">${p.a}</span>
         ${p.w?'<span class="badge warn">有禁忌</span>':''}
@@ -815,6 +831,14 @@ function renderBody(){
       <img src="assets/${a.k}.webp" alt="${a.t}" loading="lazy">
       <figcaption><b>${a.t}</b><span class="adesc">${a.d}</span></figcaption>
     </figure>`).join('')+BODY_REFS.filter(k=>k!=='statue').map(atlasCard).join('');
+  // 真人取穴图库：33 个有专属取穴图的穴位
+  $('#acuGallery').innerHTML=Object.keys(POINT_PHOTO).map(code=>{
+    const p=pointById[code]; if(!p)return '';
+    return `<div class="ag" data-zoom="assets/acu-${code}.webp" data-title="${p.n} · 真人取穴彩图">
+      <img src="assets/acu-${code}.webp" alt="${p.n}取穴图" loading="lazy">
+      <div class="agn" data-open="${code}">${p.n} <span style="color:var(--ink3);font-size:10px">${code}</span></div>
+    </div>`;
+  }).join('');
   $('#pointIndex').innerHTML=POINTS.map(p=>`<button class="pill click" data-open="${p.c}" type="button">${p.n}</button>`).join('');
 }
 function renderAtlas(){$('#atlasGrid').innerHTML=ATLAS.map(a=>atlasCard(a.k)).join('');}
@@ -882,9 +906,15 @@ function renderSymptoms(){
 function openPoint(id){
   const p=pointById[id]; if(!p)return;
   const related=SYMPTOMS.filter(s=>s.pts.includes(id)).slice(0,8);
-  // 真人取穴彩图：经穴用所属经络彩色真人图；经外奇穴用手部/面部彩图对照
+  // 真人取穴彩图：优先用专属取穴图；无专属图则用所属经络彩色真人图
   let pic='';
-  if(p.m!=='EX'){
+  if(POINT_PHOTO[id]){
+    pic=`<div class="dsec"><h4>真人取穴彩图 · ${p.n}</h4>
+      <figure class="acupic" data-zoom="assets/acu-${id}.webp" data-title="${p.n} · 真人取穴彩图">
+        <img src="assets/acu-${id}.webp" alt="${p.n}真人取穴图" loading="lazy">
+        <figcaption class="cap">${p.n}局部取穴彩图，图中标注了穴位位置。点击图片放大查看。</figcaption>
+      </figure></div>`;
+  }else if(p.m!=='EX'){
     const g=MNAME[p.m];
     pic=`<div class="dsec"><h4>真人取穴彩图</h4>
       <figure class="acupic" data-zoom="assets/merg-${p.m}.webp" data-title="${g} · 真人取穴彩图（标注「${p.n}」）">
@@ -980,6 +1010,8 @@ $('#bodyColorSel').addEventListener('change',e=>{state.bodyColor=e.target.value;
 $('#pointIndex').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPoint(b.dataset.open);});
 document.addEventListener('click',e=>{
   if(e.target.closest('a'))return;
+  const nm=e.target.closest('.ag .agn[data-open]');
+  if(nm){openPoint(nm.dataset.open);return;}
   const z=e.target.closest('[data-zoom]');
   if(z){openZoom(z.dataset.zoom,z.dataset.title,z.dataset.file);return;}
   if(e.target.id==='zoomlay'||e.target.closest('#zoomClose'))closeZoom();
