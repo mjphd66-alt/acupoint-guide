@@ -246,10 +246,8 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
     </div>
     <nav class="tabs" id="tabs">
       <button class="tab active" data-tab="points" type="button">穴位查询</button>
-      <button class="tab" data-tab="body" type="button">体表图谱</button>
       <button class="tab" data-tab="meridians" type="button">经络循行</button>
       <button class="tab" data-tab="atlas" type="button">穴位图谱</button>
-      <button class="tab" data-tab="photo" type="button">写实彩图</button>
       <button class="tab" data-tab="symptoms" type="button">症状速查</button>
       <button class="tab" data-tab="guide" type="button">取穴与手法</button>
     </nav>
@@ -265,10 +263,10 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
       <div class="grid" id="pointGrid"></div>
     </section>
 
-    <section id="view-body" hidden>
+    <section id="view-atlas" hidden>
       <div class="panel">
-        <h2>体表穴位图 · 真人彩图</h2>
-        <p class="lead">展示彩色真人经络取穴图，可切换十四经彩图；下方为配有真人局部取穴彩图的常用穴位。点击图片可放大；精确定位仍以文字描述中的骨性标志和同身寸为准。</p>
+        <h2>十四经彩色真人经络图</h2>
+        <p class="lead">标注穴名与经络循行的真人彩图，可切换查看各经。点击图片放大细看，逐层对照穴位与经络。</p>
         <div class="bodylayout">
           <div class="mapside">
             <div id="colorSelWrap" style="width:100%;margin-bottom:10px">
@@ -288,6 +286,21 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
           </div>
         </div>
       </div>
+      <div class="panel">
+        <h2>真人取穴彩图</h2>
+        <p class="lead">按头面颈、上肢手、下肢足、躯干等部位分类的真人取穴彩图。同一穴位有多张不同角度或出处的图时一并收录，方便对照定位。点击图片放大，点击穴名打开该穴位的完整详情。</p>
+        <p style="font-size:12.5px;color:var(--cinnabar);margin:8px 0 0">提示：图片用于建立直观印象，穴位精确定位仍以文字描述的骨性标志与同身寸为准。</p>
+      </div>
+      <div id="photoGroups"></div>
+      <div class="panel">
+        <h2>真人彩色解剖定位图</h2>
+        <p class="lead">背部脏腑剖面、头面颈与上肢手部的真人彩色穴位解剖定位图。点击任意图片可放大细看。</p>
+      </div>
+      <div id="atlasGrid"></div>
+      <div class="panel" style="margin-top:16px">
+        <h2>图片说明</h2>
+        <p class="lead">本页彩图来自你提供的中医穴位图资料，为真人经络与解剖定位彩图，已压缩为 WebP 便于加载。重复图片已去重，同一穴位的不同图片均予保留。图片仅作学习参考，穴位精确定位仍以文字描述中的骨性标志与同身寸为准。</p>
+      </div>
     </section>
 
     <section id="view-meridians" hidden>
@@ -300,31 +313,6 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:44px;line
         <h2>经络循行与主治概要</h2>
         <p class="lead">以下为通俗白话版循行路线，便于建立整体印象；穴位按经归属，点击可查看详情。</p>
         <div class="merlist" id="merList"></div>
-      </div>
-    </section>
-
-    <section id="view-atlas" hidden>
-      <div class="panel">
-        <h2>经络与穴位图谱</h2>
-        <p class="lead">十四经彩色真人经络图，以及头面、背部、上肢的彩色真人穴位解剖定位图。点击任意图片可放大细看，逐层对照穴位与经络。</p>
-      </div>
-      <div id="atlasGrid"></div>
-      <div class="panel" style="margin-top:16px">
-        <h2>图片说明</h2>
-        <p class="lead">本页彩图来自你提供的中医穴位图资料，为真人经络与解剖定位彩图，已压缩为 WebP 便于加载。图片仅作学习参考，穴位精确定位仍以文字描述中的骨性标志与同身寸为准。</p>
-      </div>
-    </section>
-
-    <section id="view-photo" hidden>
-      <div class="panel">
-        <h2>真人取穴彩图</h2>
-        <p class="lead">按头面颈、上肢手、下肢足、躯干等部位分类的真人取穴彩图。同一穴位有多张不同角度或出处的图时一并收录，方便对照定位。点击图片放大，点击穴名打开该穴位的完整详情。</p>
-        <p style="font-size:12.5px;color:var(--cinnabar);margin:8px 0 0">提示：图片用于建立直观印象，穴位精确定位仍以文字描述的骨性标志与同身寸为准。</p>
-      </div>
-      <div id="photoGroups"></div>
-      <div class="panel" style="margin-top:16px">
-        <h2>图片说明</h2>
-        <p class="lead">本页取穴彩图来自你提供的穴位图资料，已压缩为 WebP。重复图片已去重，同一穴位的不同图片均予保留。</p>
       </div>
     </section>
 
@@ -747,7 +735,7 @@ function atlasCard(k){
     <figcaption><b>${a.t}</b><span class="adesc">${a.d}<br><span class="srcnote">原图：<a href="${srcLink(k)}" target="_blank" rel="noopener">Wikimedia Commons</a></span></span></figcaption>
   </figure>`;
 }
-function renderBody(){
+function renderMeridianPicker(){
   const img=$('#bodyImg');
   const sel=$('#bodyColorSel');
   const cur=state.bodyColor||'LU';
@@ -759,6 +747,8 @@ function renderBody(){
   img.dataset.title=m.name+' · 真人彩色取穴图';
   delete img.dataset.file;
   $('#bodyImgCap').textContent=`${m.name}真人彩图 · 沿经络标注穴名，点击放大`;
+}
+function renderPointGallery(){
   // 真人取穴图库：33 个有专属取穴图的穴位 + 本次新增的此前无图穴位
   let gallery=Object.keys(POINT_PHOTO).map(code=>{
     const p=pointById[code]; if(!p)return '';
@@ -785,13 +775,8 @@ function resCard(a,badge){
   </figure>`;
 }
 function renderAtlas(){
-  let html='';
-  // 彩色经络真人图（十四经）
-  html+=`<div class="photo-group"><h3>十四经彩色真人经络图</h3>
-    <p class="lead">标注穴名与经络循行的真人彩图，点击放大细看。</p>
-    <div class="atlas-grid">${MERIDIANS.filter(m=>m.id!=='EX').map(m=>resCard({k:'merg-'+m.id,t:m.name+' · 真人经络图',d:m.name+'彩色真人图，沿经络标注穴名'},'经络彩图')).join('')}</div></div>`;
   // 真人彩色解剖定位图
-  html+=CAISE_GROUPS.map(g=>`
+  const html=CAISE_GROUPS.map(g=>`
     <div class="photo-group"><h3>${g.t}</h3>
       <p class="lead">${g.d}</p>
       <div class="atlas-grid">${g.items.map(a=>resCard({k:a.k,t:a.n,d:'真人彩色穴位定位图，点击放大'},'穴位彩图')).join('')}</div>
@@ -909,11 +894,9 @@ function closeDrawer(){$('#drawer').classList.remove('open');$('#overlay').class
 function switchTab(tab){
   state.tab=tab;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-  ['points','body','meridians','atlas','photo','symptoms','guide'].forEach(v=>$('#view-'+v).hidden=(v!==tab));
+  ['points','meridians','atlas','symptoms','guide'].forEach(v=>$('#view-'+v).hidden=(v!==tab));
   if(tab==='points')renderPoints();
-  if(tab==='body')renderBody();
-  if(tab==='atlas')renderAtlas();
-  if(tab==='photo')renderPhotos();
+  if(tab==='atlas'){renderMeridianPicker();renderPointGallery();renderPhotos();renderAtlas();}
   if(tab==='symptoms')renderSymptoms();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -969,7 +952,7 @@ $('#merList').addEventListener('click',e=>{
   const head=e.target.closest('.mer-head');if(head)head.parentElement.classList.toggle('open');
 });
 $('#symGrid').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPoint(b.dataset.open);});
-$('#bodyColorSel').addEventListener('change',e=>{state.bodyColor=e.target.value;renderBody();});
+$('#bodyColorSel').addEventListener('change',e=>{state.bodyColor=e.target.value;renderMeridianPicker();});
 $('#pointIndex').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPoint(b.dataset.open);});
 document.addEventListener('click',e=>{
   if(e.target.closest('a'))return;
@@ -991,9 +974,15 @@ $('#drawer').addEventListener('click',e=>{
     document.querySelectorAll('#symFilter .chip').forEach(c=>c.classList.toggle('active',c.dataset.sym===state.symCat));}
 });
 $('#overlay').addEventListener('click',closeDrawer);
-const VIEWS=['points','body','meridians','atlas','photo','symptoms','guide'];
-window.addEventListener('hashchange',()=>{if(VIEWS.includes(location.hash.slice(1)))switchTab(location.hash.slice(1));});
-if(VIEWS.includes(location.hash.slice(1)))switchTab(location.hash.slice(1));
+const VIEWS=['points','meridians','atlas','symptoms','guide'];
+const HASH_ALIAS={'body':'atlas','photo':'atlas'};
+function applyHash(){
+  let h=location.hash.slice(1);
+  if(HASH_ALIAS[h])h=HASH_ALIAS[h];
+  if(VIEWS.includes(h))switchTab(h);
+}
+window.addEventListener('hashchange',applyHash);
+applyHash();
 </script>
 </body>
 </html>
