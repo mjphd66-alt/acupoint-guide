@@ -1,0 +1,16 @@
+{
+  "name": "经络穴位速查",
+  "short_name": "经络速查",
+  "description": "中医经络穴位查询工具：穴位定位、简便取穴、经络循行、症状配穴与按摩手法，可离线使用。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f2e9",
+  "theme_color": "#a8453a",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
