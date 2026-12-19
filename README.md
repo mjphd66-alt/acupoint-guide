@@ -2,7 +2,13 @@
 
 一个可离线、也可在线访问的中医经络穴位查询工具。纯静态页面，无后端、无追踪，打开即用。
 
-**在线访问：** https://mjphd66-alt.github.io/acupoint-guide/
+**在线访问（两个地址，内容相同）：**
+- 主站（海外 / 有代理访问更稳）：https://mjphd66-alt.github.io/acupoint-guide/
+- 国内备用镜像（国内直连）：https://acupoint-guide-cn.app.workbuddy.host/?sharecode=KEZEGQJMGK
+
+两个地址都是公开链接，任何人打开即用，无需登录。国内若打不开主站，改用备用镜像即可。
+
+**安装到手机桌面：** 用浏览器打开后，Android/Chrome 会在满足条件时显示「＋ 装到桌面」按钮，点它即可安装；iPhone 需在 Safari 点「分享 → 添加到主屏幕」。安装后可像 App 一样全屏打开，并支持离线缓存（看过的页面与图片会离线保留）。
 
 ## 功能
 
