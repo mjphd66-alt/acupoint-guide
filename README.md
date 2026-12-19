@@ -2,6 +2,8 @@
 
 一个可离线、也可在线访问的中医经络穴位查询工具。纯静态页面，无后端、无追踪，打开即用。
 
+> **维护/交接必读：[PROJECT_NOTES.md](PROJECT_NOTES.md)** —— 记录了在线地址、本地文件布局、强制同步流程、git 推送要点、国内镜像维护、PWA 结构与已知坑。换工具或换环境接手时，先看这份文档即可拿到完整上下文。
+
 **在线访问（两个地址，内容相同）：**
 - 主站（海外 / 有代理访问更稳）：https://mjphd66-alt.github.io/acupoint-guide/
 - 国内备用镜像（国内直连）：https://acupoint-guide-cn.app.workbuddy.host/?sharecode=KEZEGQJMGK
