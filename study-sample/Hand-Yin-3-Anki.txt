@@ -1,0 +1,6 @@
+中府的标准编码是什么？ / What is the standard code for 中府?	LU1
+少冲的标准编码是什么？ / What is the standard code for 少冲?	HT9
+中冲的标准编码是什么？ / What is the standard code for 中冲?	PC9
+LU1 的汉字名称和拼音是什么？ / What are the Chinese name and pinyin for LU1?	中府 · Zhōngfǔ
+HT9 的汉字名称和拼音是什么？ / What are the Chinese name and pinyin for HT9?	少冲 · Shàochōng
+PC9 的汉字名称和拼音是什么？ / What are the Chinese name and pinyin for PC9?	中冲 · Zhōngchōng

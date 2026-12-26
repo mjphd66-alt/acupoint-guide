@@ -33,6 +33,21 @@ No extraction needed. Use single-page view for six prompts on 14 pages. Start on
 
 Adult vocabulary practice only. No clinical use or WHO endorsement. No sign-in or installation required. The offline page makes no network calls and saves no progress.
 
+## 导入 Anki · 3 词 6 题 / 3 terms, 6 prompts
+
+[打开 TXT · Open TXT](https://github.com/mjphd66-alt/acupoint-guide/raw/refs/heads/learning/hand-yin-sampler-20261226/study-sample/Hand-Yin-3-Anki.txt) · 汉字找编码 3 题，编码找汉字和拼音 3 题。<br>
+Three prompts in each direction, from name to code and from code to name with pinyin.
+
+若只显示文字，用浏览器「另存为」保存原始 `.txt`，保留制表符，不要替换为空格。<br>
+If you see text, use your browser’s **Save As** to keep the original `.txt` with tabs intact.
+
+1. 新建并选择独立空白牌组。选每条只生成一张卡的单向模板。<br>
+   Create an empty deck and select it. Choose a one-way template that makes one card per note.
+2. 按 UTF-8 纯文本导入，分隔符选 Tab，关闭 HTML。第 1 列映射到正面，第 2 列映射到背面。预览核对 6 行、2 列及声调。若只预览前 5 行，用原文件核对第 6 行。<br>
+   Import UTF-8 plain text. Choose Tab as the separator and turn off HTML. Map column 1 to the front and 2 to the back. Check six rows, two columns and tone marks in the preview. If it shows five rows, check the sixth in the TXT.
+3. **务必跳过或忽略重复，避免默认更新旧笔记。** 新牌组本身不能防止覆盖。查重看首字段、笔记类型和匹配范围，范围可包含牌组。<br>
+   **Skip or ignore duplicates to avoid updating existing notes.** A new deck alone cannot prevent overwrites. Matching depends on the first field, note type and match scope, which can include the deck.
+
 ## 术语依据 · Terminology checks
 
 - [GB/T 12346–2021](https://www.ntcamsac.ac.cn/upload/std_info/202306192125376309.pdf) sections 5.1.1, 5.5.9 and 5.9.9 for codes, simplified names and tones.
