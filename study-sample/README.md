@@ -35,11 +35,11 @@ Adult vocabulary practice only. No clinical use or WHO endorsement. No sign-in o
 
 ## 导入 Anki · 3 词 6 题 / 3 terms, 6 prompts
 
-[打开 TXT · Open TXT](https://github.com/mjphd66-alt/acupoint-guide/raw/refs/heads/learning/hand-yin-sampler-20261226/study-sample/Hand-Yin-3-Anki.txt) · 汉字找编码 3 题，编码找汉字和拼音 3 题。<br>
+[下载样张 ZIP · Download sample ZIP](https://github.com/mjphd66-alt/acupoint-guide/raw/refs/heads/learning/hand-yin-sampler-20261226/study-sample/Hand-Yin-3-Anki.zip) · [打开 TXT · Open TXT](https://github.com/mjphd66-alt/acupoint-guide/raw/refs/heads/learning/hand-yin-sampler-20261226/study-sample/Hand-Yin-3-Anki.txt) · 汉字找编码 3 题，编码找汉字和拼音 3 题。<br>
 Three prompts in each direction, from name to code and from code to name with pinyin.
 
-若只显示文字，用浏览器「另存为」保存原始 `.txt`，保留制表符，不要替换为空格。<br>
-If you see text, use your browser’s **Save As** to keep the original `.txt` with tabs intact.
+解压 ZIP 取出唯一的 TXT，保留制表符。直接打开 TXT 若只显示文字，用浏览器「另存为」保存为 `.txt`。<br>
+Extract the single TXT from the ZIP to preserve tabs. If **Open TXT** shows text, use your browser’s **Save As** to save the original `.txt`.
 
 1. 新建并选择独立空白牌组。选每条只生成一张卡的单向模板。<br>
    Create an empty deck and select it. Choose a one-way template that makes one card per note.
