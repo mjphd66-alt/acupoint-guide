@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>辨字 · Hand Yin | 体验 · 3 TERMS</title>
+<style>
+*{box-sizing:border-box}
+:root{--sea:#0f584e;--ink:#162f30;--dim:#526460;--rust:#974528;--line:#d3dad2;--paper:#fffefa}
+body{margin:0;background:#f3f2eb;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(780px,94%);margin:24px auto}
+header,.bar,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--sea);padding-bottom:12px}
+strong,.fine,.eyebrow{font-weight:700;letter-spacing:.08em}
+strong{color:var(--sea);font-size:18px}
+h1{font-size:clamp(23px,4vw,32px);margin:18px 0 0;letter-spacing:.015em}
+h2{font-size:20px;margin:8px 0}
+p{margin:8px 0}
+small,.fine,.eyebrow,footer{font-size:13px;color:var(--dim)}
+.fine{color:var(--rust)}
+button,select{font:inherit;color:var(--ink);border:1px solid #a2b6ad;border-radius:9px;padding:9px 14px;background:var(--paper);cursor:pointer;min-height:45px;max-width:100%}
+button:hover,select:hover{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--sea);border-color:var(--sea);color:white}
+nav{margin:18px 0 12px}
+nav button,.row>*{flex:1}
+.bar{margin:12px 0}
+.panel,details,.card{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:clamp(14px,3vw,24px);margin:14px 0}
+.card{width:100%;min-height:282px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-top:5px solid var(--sea);box-shadow:0 4px 12px #124d3a0a}
+.card.back{border-top-color:var(--rust)}
+.hero{display:block;font-size:clamp(42px,8vw,60px);font-weight:700;line-height:1.4;letter-spacing:.045em}
+.tone{display:block;color:var(--rust);font:italic 27px/1.6 Georgia,serif}
+.channel{display:block;font-size:15px;color:var(--sea)}
+#count{font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:7px;accent-color:var(--sea)}
+summary{cursor:pointer;font-weight:600;color:var(--sea)}
+summary+div{padding-top:10px}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:20px 0 10px}
+.answers button{padding:14px;font-size:18px}
+.answers button:disabled{opacity:1;cursor:default;box-shadow:none}
+.good{background:#d7efe5;border-color:#387756}
+.bad{background:#ffeadf;border-color:var(--rust)}
+#feedback{color:var(--sea);font-weight:600}
+.entry{display:grid;grid-template-columns:65px 1fr 1.3fr;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;align-items:center}
+.entry small{display:block}
+.center{text-align:center}
+[hidden]{display:none!important}
+@media(max-width:550px){main{margin:12px auto}nav button,.row button{font-size:14px;padding:7px 4px}nav,.row{gap:5px}.entry{grid-template-columns:49px 1fr 1.2fr;font-size:14px}.card{min-height:255px}.bar>*{font-size:14px}select{width:100%}.answers{gap:7px;margin:10px 0}.answers button{padding:8px}.fine{font-size:12px}}
+</style>
+<main>
+<header><strong>辨字 &nbsp; / &nbsp; TONE &amp; TERM</strong><span class="fine">体验 · 3 TERMS</span></header>
+<h1>手三阴经 <span lang="en">· Hand Yin</span></h1>
+<small>三张双向卡 · 12 prompts &nbsp; / &nbsp; Offline sampler</small>
+<nav aria-label="学习模式 Study mode">
+<button id="study">翻卡 Cards</button><button id="quiz">自测 Quiz</button><button id="key">答案 Key</button>
+</nav>
+
+<div id="cards">
+<div class="bar"><button id="reverse"></button><span id="count"></span></div>
+<progress id="progress" aria-label="进度 Progress"></progress>
+<button id="flip" class="card" aria-live="polite"></button>
+<div class="row"><button id="prev">上张 Back</button><button id="shuffle">洗牌 Mix</button><button id="next" class="primary">下张 Next</button></div>
+</div>
+<section id="test" class="panel" hidden>
+<div class="bar"><select id="kind" aria-label="题型 Question type">
+<option>编码 → 汉字 · Code to name</option><option>汉字 → 编码 · Name to code</option>
+<option>汉字 → 拼音 · Name to pinyin</option><option>汉字 → 经脉 · Name to channel</option>
+</select><button id="reset">重开 Restart</button></div>
+<small>更换题型会重新计分。Changing type starts a new round.</small>
+<div id="run" aria-live="polite"></div>
+</section>
+<section id="list" class="panel" hidden></section>
+
+<details><summary>怎样练习 · How to practise</summary>
+<div>先看编码，口述汉字、声调和经脉，再点卡核对。切换方向后，看到汉字先说出编码和读音。对照“中冲”和“少冲”，先辨首字，再辨编码。<p>Say the name, tones and channel before flipping. Reverse to recall code and pronunciation from the characters. Compare the first character of 中冲 and 少冲 before checking each code.</p>
+每题只计第一次选择。答完一轮可单练错题。关闭或刷新会清空记录。<p>Only the first choice scores. Retry missed items after each round. Refreshing or closing clears this session.</p></div></details>
+<footer>仅供成人术语学习，非临床用途，无 WHO 背书。<br>Adult vocabulary practice only. No clinical use or WHO endorsement.</footer>
+</main>
+<script>
+'use strict';
+const data = [
+  [
+    "LU1",
+    "中府",
+    "Zhōngfǔ",
+    "手太阴肺经",
+    "Lung Meridian"
+  ],
+  [
+    "HT9",
+    "少冲",
+    "Shàochōng",
+    "手少阴心经",
+    "Heart Meridian"
+  ],
+  [
+    "PC9",
+    "中冲",
+    "Zhōngchōng",
+    "手厥阴心包经",
+    "Pericardium Meridian"
+  ]
+];
+const el = id => document.getElementById(id);
+const mix = items => {
+  const result = [...items];
+  for (let i=result.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [result[i],result[j]] = [result[j],result[i]];
+  }
+  return result;
+};
+const channel = x => x[3]+' · '+x[4];
+const line = x => x.slice(0,3).join(' · ')+' · '+channel(x);
+const value = (x,k) => [x[1],x[0],x[2],channel(x)][k];
+const promptFor = (x,k) => x[k===0?0:1];
+let group=data, deck=data, pos=0, reversed=false, showing=false, mode='study';
+let round, index, hits, missed;
+function card() {
+  const x=deck[pos], nameFirst=reversed;
+  el('count').textContent=(pos+1)+' / '+deck.length;
+  el('progress').max=deck.length;
+  el('progress').value=pos+1;
+  el('reverse').textContent=reversed?'换为编码面 · Code first':'换为汉字面 · Name first';
+  el('flip').classList.toggle('back',showing);
+  el('flip').innerHTML='<span class="eyebrow">'+(showing?'核对 · CHECK':nameFirst?'说出编码和读音 · RECALL CODE & TONES':'说出名称和经脉 · RECALL NAME & CHANNEL')+
+    '</span><span><span class="hero">'+(x[Number(showing!==nameFirst)])+'</span>'+
+    (showing?'<span class="tone">'+x[2]+'</span><span class="channel">'+channel(x)+'</span>':'')+
+    '</span><small>轻触翻面 · Tap to flip</small>';
+}
+function turn(step) {
+  pos=(pos+step+deck.length)%deck.length;
+  showing=false;
+  card();
+}
+el('flip').onclick=()=>{showing=!showing;card()};
+el('next').onclick=()=>turn(1);
+el('prev').onclick=()=>turn(-1);
+el('reverse').onclick=()=>{reversed=!reversed;turn(0)};
+el('shuffle').onclick=()=>{deck=mix(group);pos=0;turn(0)};
+function start(items) {
+  round=mix(items);
+  index=hits=0;
+  missed=[];
+  question();
+}
+function question() {
+  const k=el('kind').selectedIndex, x=round[index], root=el('run');
+  const score='答对 Correct '+hits+' / '+round.length;
+  if (!x) {
+    root.innerHTML='<h2 id="result">完成 Done · '+score+'</h2>'+
+      missed.map(m=>'<p>'+line(m)+'</p>').join('')+
+      (missed.length?'<button id="retry" class="primary">重练错题 · Retry '+missed.length+'</button>':'');
+    if (missed.length) el('retry').onclick=()=>start(missed);
+    return;
+  }
+  const correct=value(x,k);
+  const pool=[...new Set((k===3?data:group).map(item=>value(item,k)))].filter(v=>v!==correct);
+  const options=mix([correct,...mix(pool).slice(0,3)]);
+  root.innerHTML='<div class="bar"><b>'+(index+1)+' / '+round.length+'</b><span id="score">'+score+'</span></div>'+
+    '<div id="prompt" class="hero center">'+promptFor(x,k)+'</div><div class="answers"></div>'+
+    '<p id="feedback"></p><button class="primary" hidden id="advance">下一步 · Continue</button>';
+  let locked=false;
+  for (const option of options) {
+    const b=document.createElement('button');
+    b.textContent=option;
+    b.onclick=()=>{
+      if (locked) return;
+      locked=true;
+      const right=option===correct;
+      if (right) hits++; else {missed.push(x);b.className='bad'}
+      for (const choice of root.querySelectorAll('.answers button')) {
+        choice.disabled=true;
+        if (choice.textContent===correct) choice.className='good';
+      }
+      el('feedback').textContent=(right?'正确 · Yes! ':'再看 · Review ')+line(x);
+      el('score').textContent='答对 Correct '+hits+' / '+round.length;
+      el('advance').hidden=false;
+    };
+    root.querySelector('.answers').append(b);
+  }
+  el('advance').onclick=()=>{if (locked){index++;question()}};
+}
+el('reset').onclick=el('kind').onchange=()=>start(group);
+function display(view) {
+  mode=view;
+  for (const [tab,panel] of [['study','cards'],['quiz','test'],['key','list']]) {
+    el(tab).setAttribute('aria-pressed',String(view===tab));
+    el(panel).hidden=view!==tab;
+  }
+  if (mode==='study') turn(0);
+  if (mode==='quiz') start(group);
+  if (mode==='key') el('list').innerHTML='<h2>核对表 · Answer key</h2>'+group.map(x=>
+    '<div class="entry"><b>'+x[0]+'</b><div>'+x[1]+'<small>'+x[2]+'</small></div><div>'+x[3]+'<small>'+x[4]+'</small></div></div>').join('');
+}
+for (const tab of ['study','quiz','key']) el(tab).onclick=()=>{if(tab!==mode)display(tab)};
+
+display('study');
+</script>
+</html>
