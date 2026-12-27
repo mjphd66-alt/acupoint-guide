@@ -1,12 +1,57 @@
-# 辨字 · Try one
+# 辨字 · 3 词 6 题 / 3 terms, 6 prompts
 
-**少冲** 的标准编码是什么？<br>
-What is the standard code for **少冲**?
+免下载、免导入，手动自测。先回想，点题目核对，再点收起。换方向前收起上一组。<br>
+No download or import needed. Recall the answer, then tap the question to check it. Tap again to hide it. Close one round before opening the other.
+
+<details open>
+<summary><strong>A · 汉字找编码 / Name to code</strong></summary>
 
 <details>
-<summary>想好后点此核对 · Reveal the answer</summary>
+<summary>1 · <strong>少冲</strong>的标准编码是什么？<br>What is the standard code for <strong>少冲</strong>?</summary>
 
 **HT9** · 少冲 Shàochōng · 手少阴心经 / Heart Meridian
+
+</details>
+
+<details>
+<summary>2 · <strong>中府</strong>的标准编码是什么？<br>What is the standard code for <strong>中府</strong>?</summary>
+
+**LU1** · 中府 Zhōngfǔ · 手太阴肺经 / Lung Meridian
+
+</details>
+
+<details>
+<summary>3 · <strong>中冲</strong>的标准编码是什么？<br>What is the standard code for <strong>中冲</strong>?</summary>
+
+**PC9** · 中冲 Zhōngchōng · 手厥阴心包经 / Pericardium Meridian
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>B · 编码找汉字和拼音 / Code to name and pinyin</strong></summary>
+
+<details>
+<summary>4 · <strong>LU1</strong> 的汉字名称和拼音是什么？<br>What are the Chinese name and pinyin for <strong>LU1</strong>?</summary>
+
+**中府 · Zhōngfǔ** · LU1 · 手太阴肺经 / Lung Meridian
+
+</details>
+
+<details>
+<summary>5 · <strong>PC9</strong> 的汉字名称和拼音是什么？<br>What are the Chinese name and pinyin for <strong>PC9</strong>?</summary>
+
+**中冲 · Zhōngchōng** · PC9 · 手厥阴心包经 / Pericardium Meridian
+
+</details>
+
+<details>
+<summary>6 · <strong>HT9</strong> 的汉字名称和拼音是什么？<br>What are the Chinese name and pinyin for <strong>HT9</strong>?</summary>
+
+**少冲 · Shàochōng** · HT9 · 手少阴心经 / Heart Meridian
+
+</details>
 
 </details>
 
