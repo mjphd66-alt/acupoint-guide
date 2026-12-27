@@ -35,6 +35,9 @@ Adult vocabulary practice only. No clinical use or WHO endorsement. No sign-in o
 
 ## 导入 Anki · 3 词 6 题 / 3 terms, 6 prompts
 
+> **已有笔记？** 先备份，弄清恢复方法再导入。新牌组不能隔离旧笔记。按笔记类型跨牌组查重，**选择跳过重复**，以免默认更新覆盖自写答案。拿不准就先用本页练习或 PDF。<br>
+> **Already have notes?** Back up and check how to restore before importing. A new deck won’t protect existing notes. Match by note type across decks and **choose to skip duplicates**. Default updates can overwrite your answers. If unsure, try the quiz above or the PDF.
+
 [下载样张 ZIP · Download sample ZIP](https://github.com/mjphd66-alt/acupoint-guide/raw/refs/heads/learning/hand-yin-sampler-20261226/study-sample/Hand-Yin-3-Anki.zip) · [打开 TXT · Open TXT](https://github.com/mjphd66-alt/acupoint-guide/raw/refs/heads/learning/hand-yin-sampler-20261226/study-sample/Hand-Yin-3-Anki.txt) · 汉字找编码 3 题，编码找汉字和拼音 3 题。<br>
 Three prompts in each direction, from name to code and from code to name with pinyin.
 
